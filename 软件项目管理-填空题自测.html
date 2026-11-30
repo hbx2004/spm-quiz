@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件项目管理 · 填空题自测（全套 61 题）</title>
+<style>
+  :root{
+    --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e;
+    --ok:#1f7a4d; --bad:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25);
+  }
+  .bar{
+    max-width:920px; margin:0 auto; padding:10px 18px;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{
+    font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff;
+    transition:.15s;
+  }
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .bar button.primary:hover{background:#ffe28f}
+  .bar button:disabled{opacity:.4; cursor:default}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{
+    max-width:920px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px;
+  }
+  .topnav a, .topnav span.cur{
+    color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap;
+  }
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+  .pbar{height:3px; background:rgba(255,255,255,.18)}
+  .pbar i{display:block; height:100%; width:0; background:#ffd86b; transition:width .25s}
+
+  main{max-width:920px; margin:0 auto; padding:22px 18px 80px}
+
+  #score{display:none; background:#fff; border:1px solid var(--line); border-left:5px solid var(--navy2);
+    border-radius:10px; padding:16px 18px; margin-bottom:18px; box-shadow:0 2px 12px rgba(18,58,94,.06)}
+  #score.show{display:block}
+  #score h2{margin:0 0 4px; font-size:16px; color:var(--navy)}
+  .score-main{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .score-main .big{font-size:38px; font-weight:800; color:var(--navy); line-height:1.1}
+  .score-main .of{color:#68788a}
+  .score-main .grade{font-size:14px; color:#4a5b6c}
+  .chscore{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:12.5px; color:#4a5b6c}
+  .chscore span{background:#f2f6fa; border:1px solid var(--line); border-radius:12px; padding:2px 9px}
+  .chscore b{color:var(--navy)}
+  #scStale{display:none; margin-top:10px; font-size:12.5px; color:#8a5a00; background:#fff6e0;
+    border:1px solid #f0dca8; border-radius:6px; padding:5px 10px}
+
+  section.ch{margin:26px 0 0}
+  section.ch:first-of-type{margin-top:0}
+  section.ch.hidden{display:none}
+  section.ch h2{
+    font-size:15px; color:var(--navy); margin:0 0 10px; padding-bottom:6px;
+    border-bottom:2px solid var(--navy); display:flex; align-items:baseline; gap:8px;
+    scroll-margin-top:120px;
+  }
+  section.ch h2 .cnt{font-size:12px; font-weight:400; color:#7b8b9c}
+
+  .q{
+    background:#fff; border:1px solid var(--line); border-radius:9px;
+    padding:13px 15px 13px 13px; margin:0 0 10px; display:flex; gap:11px;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .q:hover{border-color:#b9c9d9; box-shadow:0 2px 8px rgba(18,58,94,.05)}
+  .q.hidden{display:none}
+  .q.filtered{display:none}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px}
+  .chips:empty{display:none}
+  .chip{font:inherit; font-size:12.5px; padding:4px 12px; border-radius:16px;
+    border:1px solid #c9d6e2; background:#fff; color:#4a5b6c; cursor:pointer; transition:.15s}
+  .chip:hover{border-color:#8fb0cd; color:var(--navy)}
+  .chip.on{background:var(--navy); border-color:var(--navy); color:#fff; font-weight:700}
+  .q .no{
+    flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:1px;
+  }
+  .q .body{flex:1 1 auto; min-width:0}
+  .q .stem{margin:0}
+  .q input.blank{
+    font:inherit; font-size:14.5px; color:var(--navy);
+    border:0; border-bottom:1.6px dashed #9db2c7; background:transparent;
+    padding:0 4px 1px; margin:0 3px; text-align:center; min-width:64px;
+    outline:none; transition:.15s;
+  }
+  .q input.blank:focus{border-bottom-color:var(--navy2); background:#f4f9ff}
+  .q input.blank.ok{border-bottom:1.6px solid var(--ok); background:#eef8f2; color:var(--ok); font-weight:600}
+  .q input.blank.bad{border-bottom:1.6px solid var(--bad); background:#fdf0ee; color:var(--bad); font-weight:600}
+  .q .flag{
+    display:none; margin-top:6px; font-size:12.5px; padding:5px 9px; border-radius:5px;
+  }
+  .q.graded .flag{display:block}
+  .q.ok .flag{
+    display:inline-block; background:#eef8f2; color:#155c39; border:1px solid #c8e6d5;
+    padding:1px 10px; border-radius:20px; font-size:12px; margin-top:5px;
+  }
+  .q.bad .flag{background:#fdf0ee; color:#8c2b21; border:1px solid #f0cfc9}
+  .q.bad .flag .right{color:#8c2b21}
+
+  footer{max-width:920px; margin:0 auto; padding:0 18px 40px; color:#7b8b9c; font-size:12.5px}
+  .toast{
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px);
+    background:#123a5e; color:#fff; padding:10px 18px; border-radius:8px; font-size:13.5px;
+    opacity:0; pointer-events:none; transition:.25s; z-index:50; box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* index page */
+  .hero{
+    background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px;
+    padding:24px 26px; margin-bottom:22px;
+  }
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85; line-height:1.7}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit;
+    transition:.15s; position:relative;
+  }
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .grid.top{grid-template-columns:1fr 1fr; margin-bottom:12px}
+  .grid.top .card.wide{grid-column:auto; height:100%}
+  @media (max-width:780px){ .grid.top{grid-template-columns:1fr} }
+  .card.wide h3{font-size:17px}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+  .acc{font-size:12.5px; color:#93a3b3}
+  .acc.has{color:#1f7a4d; font-weight:700}
+  .hero .kpi b#accAll{color:#ffd86b}
+  .linkbtn{background:none; border:1px solid #c9d6e2; border-radius:6px; padding:5px 12px;
+    font:inherit; font-size:12.5px; color:#5b6a78; cursor:pointer}
+  .linkbtn:hover{border-color:#b03a2e; color:#b03a2e}
+
+  @media print{
+    header,.toast,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .q{break-inside:avoid; box-shadow:none}
+    .q .flag{display:block !important}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+    .hero{padding:18px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">软件项目管理 · 填空题自测<small>全套 61 题 · 64 空</small></div>
+    <div class="prog">已填 <b id="done">0</b> / <span id="total">0</span> 空</div>
+    <button id="btnSubmit" class="primary">提交批改</button>
+    <button id="btnWrong" disabled>只看错题</button>
+    <button id="btnShuffle" style="display:none">重新打乱</button>
+    <button id="btnReset">清空重做</button>
+  </div>
+  <nav class="topnav"><div class="inner"><a href="填空题-目录.html">目录</a><span class="sep">·</span><a href="#ch1">第1章</a><span class="sep">·</span><a href="#ch2">第2章</a><span class="sep">·</span><a href="#ch3">第3章</a><span class="sep">·</span><a href="#ch4">第4章</a><span class="sep">·</span><a href="#ch5">第5章</a><span class="sep">·</span><a href="#ch6">第6章</a><span class="sep">·</span><a href="#ch7">第7章</a><span class="sep">·</span><a href="#ch8">第8章</a><span class="sep">·</span><a href="随机整套-61题.html">随机打乱</a></div></nav>
+  <div class="pbar"><i id="pbar"></i></div>
+</header>
+
+<main>
+  <div id="chips" class="chips"></div>
+  <div id="score">
+    <h2>__SCORETITLE__</h2>
+    <div class="score-main">
+      <span class="big" id="scBig">0</span>
+      <span class="of">/ <span id="scTotal">0</span> 题</span>
+      <span class="grade" id="scGrade"></span>
+    </div>
+    <div class="chscore" id="scCh"></div>
+    <div id="scStale">有题目已修改 —— 下面显示的是<b>上次批改</b>结果，点「提交批改」可更新分数。</div>
+  </div>
+  <div id="list"></div>
+</main>
+
+<footer>判分忽略空格与标点，同义写法（如“利益相关者”＝“干系人”、“CCB”＝“变更控制委员会”）也算对。答案和批改结果都保存在本机浏览器，退出再进来仍是已批改状态，只有点「清空重做」才会清除。</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ==QUIZ-LOGIC-START== */
+var SYNONYMS = [
+  ['干系人','利益相关者','相关方','利害关系人'],
+  ['变更控制委员会','CCB','变更委员会'],
+  ['项目章程','章程'],
+  ['应急储备金','应急储备'],
+  ['管理储备金','管理储备'],
+  ['范围蔓延','范围爬行'],
+  ['间接成本','间接费用'],
+  ['自下而上估算','自下而上'],
+  ['持续改进','持续改善'],
+  ['管理质量','质量保证'],
+  ['控制质量','质量控制'],
+  ['交叉映射','交叉'],
+  ['未经批准的变更','未批准的变更','未授权的变更'],
+  ['协调一致','协调'],
+  ['整体','全局'],
+  ['战略','战略目标'],
+  ['总浮动','总浮动时间','浮动时间'],
+  ['甘特','甘特图'],
+  ['一致','一致性'],
+  ['不一致','不一致性'],
+  ['需求','需求文件'],
+  ['监控','监督'],
+  ['阶段','阶段划分'],
+  ['迭代','迭代周期'],
+  ['共享','共享知识'],
+  ['缓冲','缓冲时间'],
+  ['满足','符合'],
+  ['稳定','受控'],
+  ['客户','客户方'],
+  ['验收','正式验收'],
+  ['最长','最长工期'],
+  ['逻辑','逻辑依赖'],
+  ['详细','详尽'],
+  ['应当','应该'],
+  ['不应当','不应该']
+];
+
+var PUNCT = /[\s\u3000。，、；;：:！!？?"'“”‘’（）()\[\]【】{}《》…—–\-~～·.\/\\|,]/g;
+
+function norm(s){
+  s = (s == null ? '' : String(s)).toLowerCase();
+  s = s.replace(PUNCT, '');
+  return s;
+}
+
+function synGroup(part){
+  var n = norm(part), out = [n];
+  for (var i = 0; i < SYNONYMS.length; i++){
+    var g = SYNONYMS[i].map(norm);
+    if (g.indexOf(n) >= 0) out = out.concat(g);
+  }
+  return out;
+}
+
+function isRight(input, alts){
+  var v = norm(input);
+  if (!v) return false;
+  for (var i = 0; i < alts.length; i++){
+    var cands = synGroup(alts[i]);
+    for (var j = 0; j < cands.length; j++){
+      if (cands[j] === v) return true;
+    }
+  }
+  return false;
+}
+/* ==QUIZ-LOGIC-END== */
+
+
+var DATA = [{"id":"1-1","ch":1,"chapter":"项目管理概述","num":1,"text":"项目具有两个基本特征：________性和独特性。","answers":[["临时"]],"display":"临时"},{"id":"1-2","ch":1,"chapter":"项目管理概述","num":2,"text":"项目管理是在满足范围、________和________约束条件下完成项目目标。","answers":[["进度"],["成本"]],"display":"进度 ／ 成本"},{"id":"1-3","ch":1,"chapter":"项目管理概述","num":3,"text":"对项目决策、活动或结果具有利益或可能受到影响的个人或组织称为________。","answers":[["干系人"]],"display":"干系人"},{"id":"1-4","ch":1,"chapter":"项目管理概述","num":4,"text":"项目成功不仅取决于三重约束，还取决于________的满意程度。","answers":[["干系人"]],"display":"干系人"},{"id":"1-5","ch":1,"chapter":"项目管理概述","num":5,"text":"项目组合管理的主要目的是确保项目与组织________保持一致。","answers":[["战略"]],"display":"战略"},{"id":"1-6","ch":1,"chapter":"项目管理概述","num":6,"text":"PMI提出的项目经理能力三角包括技术项目管理、________和战略与商业管理。","answers":[["领导力"]],"display":"领导力"},{"id":"1-7","ch":1,"chapter":"项目管理概述","num":7,"text":"在项目生命周期中，________阶段干系人影响力最大，而________阶段变更成本最高。","answers":[["启动"],["收尾"]],"display":"启动 ／ 收尾"},{"id":"2-1","ch":2,"chapter":"IT 项目环境","num":1,"text":"系统方法强调从________的角度看待项目。","answers":[["整体"]],"display":"整体"},{"id":"2-2","ch":2,"chapter":"IT 项目环境","num":2,"text":"系统管理的“三球模型”由业务、________和组织三方面构成。","answers":[["技术"]],"display":"技术"},{"id":"2-3","ch":2,"chapter":"IT 项目环境","num":3,"text":"在________型组织结构中，项目经理拥有最高权限。","answers":[["项目","项目型"]],"display":"项目（或“项目型”）"},{"id":"2-4","ch":2,"chapter":"IT 项目环境","num":4,"text":"在________型组织中，项目经理几乎没有正式权力，资源由职能部门控制。","answers":[["职能","职能型"]],"display":"职能（或“职能型”）"},{"id":"2-5","ch":2,"chapter":"IT 项目环境","num":5,"text":"项目生命周期通常由若干相互关联的________组成。","answers":[["阶段","阶段划分"]],"display":"阶段"},{"id":"2-6","ch":2,"chapter":"IT 项目环境","num":6,"text":"IT项目通常具有对________变化敏感的特点。","answers":[["技术","技术/需求变化","技术变化","技术需求","需求","需求变化"]],"display":"技术 ／ 需求"},{"id":"2-7","ch":2,"chapter":"IT 项目环境","num":7,"text":"敏捷宣言提出，应强调________和互动，胜过流程和工具。","answers":[["个体"]],"display":"个体"},{"id":"3-1","ch":3,"chapter":"项目管理过程组","num":1,"text":"五大项目管理过程组包括启动、规划、执行、监控和________。","answers":[["收尾"]],"display":"收尾"},{"id":"3-2","ch":3,"chapter":"项目管理过程组","num":2,"text":"五大项目管理过程组花费的时间________最长。","answers":[["执行"]],"display":"执行"},{"id":"3-3","ch":3,"chapter":"项目管理过程组","num":3,"text":"项目管理知识领域与项目管理过程组之间是________关系。","answers":[["交叉映射"]],"display":"交叉映射"},{"id":"3-4","ch":3,"chapter":"项目管理过程组","num":4,"text":"启动过程组的核心输出文件是________。","answers":[["项目章程"]],"display":"项目章程"},{"id":"3-5","ch":3,"chapter":"项目管理过程组","num":5,"text":"预测型项目管理方法以________驱动为特征。","answers":[["计划"]],"display":"计划"},{"id":"3-6","ch":3,"chapter":"项目管理过程组","num":6,"text":"敏捷项目通常通过________的方式逐步交付产品。","answers":[["迭代"]],"display":"迭代"},{"id":"3-7","ch":3,"chapter":"项目管理过程组","num":7,"text":"在敏捷项目中，每个________都包含一个微型的项目生命周期，涵盖规划、开发、评审与回顾。","answers":[["迭代"]],"display":"迭代"},{"id":"3-8","ch":3,"chapter":"项目管理过程组","num":8,"text":"在敏捷项目中，冲刺周期通常为________周","answers":[["2-4","2-4周","2~4","2~4周","2到4","2到4周","2至4","两周到四周"]],"display":"2-4"},{"id":"4-1","ch":4,"chapter":"项目整合管理","num":1,"text":"项目整合管理的目标是确保项目各方面工作________。","answers":[["协调一致"]],"display":"协调一致"},{"id":"4-2","ch":4,"chapter":"项目整合管理","num":2,"text":"________是正式批准项目并授权项目经理使用资源的文件。","answers":[["项目章程"]],"display":"项目章程"},{"id":"4-3","ch":4,"chapter":"项目整合管理","num":3,"text":"项目管理计划用于指导项目的执行和________。","answers":[["监控"]],"display":"监控"},{"id":"4-4","ch":4,"chapter":"项目整合管理","num":4,"text":"实施整体变更控制的主要目的是防止________。","answers":[["未批准的变更","未授权的变更","未经批准的变更"]],"display":"未经批准的变更"},{"id":"4-5","ch":4,"chapter":"项目整合管理","num":5,"text":"项目重大变更通常由________进行审批。","answers":[["CCB","变更控制委员会"]],"display":"变更控制委员会（CCB）"},{"id":"4-6","ch":4,"chapter":"项目整合管理","num":6,"text":"管理项目知识强调经验教训的获取和________。","answers":[["共享"]],"display":"共享"},{"id":"4-7","ch":4,"chapter":"项目整合管理","num":7,"text":"项目收尾时需要正式获得发起人或________的确认。","answers":[["客户"]],"display":"客户"},{"id":"5-1","ch":5,"chapter":"项目范围管理","num":1,"text":"项目范围描述了项目________包含和________包含的工作。","answers":[["应当"],["不应当"]],"display":"应当 ／ 不应当"},{"id":"5-2","ch":5,"chapter":"项目范围管理","num":2,"text":"收集需求过程的核心输出之一是________文件。","answers":[["需求"]],"display":"需求"},{"id":"5-3","ch":5,"chapter":"项目范围管理","num":3,"text":"需求跟踪矩阵用于确保________与项目可交付成果之间的可追踪性。","answers":[["需求"]],"display":"需求"},{"id":"5-4","ch":5,"chapter":"项目范围管理","num":4,"text":"项目范围说明书是对________范围的详细描述。","answers":[["项目","项目本身"]],"display":"项目"},{"id":"5-5","ch":5,"chapter":"项目范围管理","num":5,"text":"工作分解结构（WBS）的最低层次称为________。","answers":[["工作包"]],"display":"工作包"},{"id":"5-6","ch":5,"chapter":"项目范围管理","num":6,"text":"WBS词典用于对WBS各组成部分进行________说明。","answers":[["详细"]],"display":"详细"},{"id":"5-7","ch":5,"chapter":"项目范围管理","num":7,"text":"确认范围过程的主要目的是获得项目成果的正式________。","answers":[["验收"]],"display":"验收"},{"id":"5-8","ch":5,"chapter":"项目范围管理","num":8,"text":"未经批准而不断扩大的项目范围称为________。","answers":[["范围蔓延"]],"display":"范围蔓延"},{"id":"6-1","ch":6,"chapter":"项目进度管理","num":1,"text":"定义活动过程是将________进一步分解为活动。","answers":[["工作包"]],"display":"工作包"},{"id":"6-2","ch":6,"chapter":"项目进度管理","num":2,"text":"项目进度网络图用于表示活动之间的________关系。","answers":[["逻辑"]],"display":"逻辑"},{"id":"6-3","ch":6,"chapter":"项目进度管理","num":3,"text":"关键路径是项目中________的路径。","answers":[["最长"]],"display":"最长"},{"id":"6-4","ch":6,"chapter":"项目进度管理","num":4,"text":"在不影响项目总工期的情况下，活动可延迟的时间称为________时间。","answers":[["总浮动","总浮动时间","浮动时间"]],"display":"总浮动"},{"id":"6-5","ch":6,"chapter":"项目进度管理","num":5,"text":"项目进度压缩的常用方法包括赶工和________。","answers":[["快速跟进"]],"display":"快速跟进"},{"id":"6-6","ch":6,"chapter":"项目进度管理","num":6,"text":"关键链方法侧重对项目________的管理。","answers":[["缓冲"]],"display":"缓冲"},{"id":"6-7","ch":6,"chapter":"项目进度管理","num":7,"text":"项目进度基准通常使用________图进行表示。","answers":[["甘特","甘特图"]],"display":"甘特"},{"id":"7-1","ch":7,"chapter":"项目成本管理","num":1,"text":"项目成本通常分为直接成本和________。","answers":[["间接成本"]],"display":"间接成本"},{"id":"7-2","ch":7,"chapter":"项目成本管理","num":2,"text":"在多种成本估算方法中，包含类比估算、参数估算、________和三点估算。","answers":[["自下而上估算"]],"display":"自下而上估算"},{"id":"7-3","ch":7,"chapter":"项目成本管理","num":3,"text":"成本基准是经批准的________时间分布版本。","answers":[["项目预算"]],"display":"项目预算"},{"id":"7-4","ch":7,"chapter":"项目成本管理","num":4,"text":"成本偏差CV的计算公式为：CV=EV−________。","answers":[["AC","ac"]],"display":"AC"},{"id":"7-5","ch":7,"chapter":"项目成本管理","num":5,"text":"进度绩效指数SPI的计算公式为：SPI=EV/________。","answers":[["PV","pv"]],"display":"PV"},{"id":"7-6","ch":7,"chapter":"项目成本管理","num":6,"text":"挣值管理方法将范围、进度和________三者集成在一起。","answers":[["成本"]],"display":"成本"},{"id":"7-7","ch":7,"chapter":"项目成本管理","num":7,"text":"________是为一些可以部分预计的未来情况（也称已知的不确定事件）做准备，它包含于项目成本基线中","answers":[["应急储备金"]],"display":"应急储备金"},{"id":"7-8","ch":7,"chapter":"项目成本管理","num":8,"text":"________是为不能预测的未来情况（也称未知的不确定事件）做准备","answers":[["管理储备金"]],"display":"管理储备金"},{"id":"8-1","ch":8,"chapter":"项目质量管理","num":1,"text":"质量是指一组固有特性________需求的程度。","answers":[["满足"]],"display":"满足"},{"id":"8-2","ch":8,"chapter":"项目质量管理","num":2,"text":"质量保证关注________，质量控制关注结果。","answers":[["过程"]],"display":"过程"},{"id":"8-3","ch":8,"chapter":"项目质量管理","num":3,"text":"控制图主要用于判断过程是否处于________状态。","answers":[["稳定"]],"display":"稳定"},{"id":"8-4","ch":8,"chapter":"项目质量管理","num":4,"text":"六西格玛质量管理的目标是每百万机会不超过________个缺陷。","answers":[["3.4","3.4个","34"]],"display":"3.4"},{"id":"8-5","ch":8,"chapter":"项目质量管理","num":5,"text":"戴明认为，质量管理应以________为核心思想。","answers":[["持续改进"]],"display":"持续改进"},{"id":"8-6","ch":8,"chapter":"项目质量管理","num":6,"text":"在项目质量管理中，________是指为确保项目采用正确的方法和过程而开展的审计与分析活动，其目标是“预防缺陷”。","answers":[["管理质量"]],"display":"管理质量"},{"id":"8-7","ch":8,"chapter":"项目质量管理","num":7,"text":"在项目质量管理中，________是通过检查可交付成果来识别缺陷，其目标是“发现缺陷”。","answers":[["控制质量"]],"display":"控制质量"},{"id":"8-8","ch":8,"chapter":"项目质量管理","num":8,"text":"在质量成本（COQ）分类中，培训开发人员、制定标准流程等属于________成本；","answers":[["一致"]],"display":"一致"},{"id":"8-9","ch":8,"chapter":"项目质量管理","num":9,"text":"在质量成本（COQ）分类中，而返工、废品、客户投诉处理等则属于________成本。","answers":[["不一致"]],"display":"不一致"}];
+var HIDE_SEC = false;
+var SHUFFLE = false;
+var FILTER = false;
+var curFilter = 'all';
+var STORE = 'spm-fill-all';
+var state = { graded:false, wrongOnly:false };
+var ORDER = [];
+
+function $(id){ return document.getElementById(id); }
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+
+function buildOrder(){
+  var idx = [];
+  for (var i = 0; i < DATA.length; i++) idx.push(i);
+  if (SHUFFLE){
+    for (var k = idx.length - 1; k > 0; k--){
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = idx[k]; idx[k] = idx[j]; idx[j] = t;
+    }
+  }
+  return idx;
+}
+
+function render(){
+  ORDER = buildOrder();
+  var html = '';
+  var lastCh = 0;
+  var opened = false;
+  if (SHUFFLE){ html += '<section class="ch">'; opened = true; }
+  for (var pos = 0; pos < ORDER.length; pos++){
+    var i = ORDER[pos];
+    var q = DATA[i];
+    if (!SHUFFLE && q.ch !== lastCh){
+      if (opened) html += '</section>';
+      var cnt = DATA.filter(function(x){ return x.ch === q.ch; }).length;
+      html += '<section class="ch" data-ch="' + q.ch + '" id="ch' + q.ch + '">' +
+              (HIDE_SEC ? '' : '<h2>第 ' + q.ch + ' 章　' + esc(q.chapter) +
+              ' <span class="cnt">（' + cnt + ' 题）</span></h2>');
+      opened = true;
+      lastCh = q.ch;
+    }
+    var parts = q.text.split(/_{3,}/);
+    var stem = '';
+    for (var k = 0; k < parts.length; k++){
+      stem += esc(parts[k]);
+      if (k < parts.length - 1){
+        var alts = q.answers[k] || [''];
+        var w = Math.min(24, Math.max(6, (alts[0] || '').length * 1.35 + 3));
+        stem += '<input class="blank" data-i="' + i + '" data-b="' + k + '" data-qid="' + q.id + '"' +
+                ' style="width:' + w + 'em" autocomplete="off" spellcheck="false"' +
+                ' aria-label="第' + (pos + 1) + '题第' + (k + 1) + '空">';
+      }
+    }
+    html += '<div class="q" data-i="' + i + '" data-id="' + q.id + '"><div class="no">' + (pos + 1) + '</div>' +
+            '<div class="body"><p class="stem">' + stem + '</p><div class="flag"></div></div></div>';
+  }
+  html += '</section>';
+  $('list').innerHTML = html;
+
+  if (FILTER){
+    buildChips();
+    var savedF = null;
+    try { savedF = localStorage.getItem(STORE + '-filter'); } catch(e){}
+    if (savedF && savedF !== 'all') setFilter(savedF, true);
+  }
+  var inputs = document.querySelectorAll('input.blank');
+  $('total').textContent = inputs.length;
+  for (var j = 0; j < inputs.length; j++){
+    inputs[j].addEventListener('input', onInput);
+    inputs[j].addEventListener('keydown', onKey);
+  }
+  restore();
+}
+
+function onKey(e){
+  if (e.key === 'Enter'){
+    e.preventDefault();
+    var all = Array.prototype.slice.call(document.querySelectorAll('input.blank'));
+    var idx = all.indexOf(e.target);
+    if (idx >= 0 && idx + 1 < all.length) all[idx + 1].focus();
+  }
+}
+
+function save(){
+  var vals = {};
+  var inputs = document.querySelectorAll('input.blank');
+  for (var i = 0; i < inputs.length; i++){
+    var k = inputs[i].dataset.qid + ':' + inputs[i].dataset.b;
+    if (inputs[i].value) vals[k] = inputs[i].value;
+  }
+  try { localStorage.setItem(STORE, JSON.stringify(vals)); } catch(e){}
+}
+
+var GRADE_KEY = STORE + '-graded';
+
+function saveGrade(){
+  try {
+    localStorage.setItem(GRADE_KEY, JSON.stringify({graded: state.graded, wrongOnly: state.wrongOnly}));
+  } catch(e){}
+}
+
+function loadGrade(){
+  try {
+    var raw = localStorage.getItem(GRADE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e){ return null; }
+}
+
+function restore(){
+  var vals = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) vals = JSON.parse(raw);
+  } catch(e){}
+  var migrated = false;
+  if (vals){
+    var inputs = document.querySelectorAll('input.blank');
+    for (var i = 0; i < inputs.length; i++){
+      var k = inputs[i].dataset.qid + ':' + inputs[i].dataset.b;
+      var legacyKey = inputs[i].dataset.i + ':' + inputs[i].dataset.b;
+      if (vals[k]) inputs[i].value = vals[k];
+      else if (vals[legacyKey]){ inputs[i].value = vals[legacyKey]; migrated = true; }
+    }
+    if (migrated) save();
+  }
+  updateProgress();
+
+  var g = loadGrade();
+  if (g && g.graded){
+    grade(true);
+    if (g.wrongOnly){
+      state.wrongOnly = true;
+      applyWrongOnly(true);
+      $('btnWrong').textContent = '显示全部';
+    }
+  }
+}
+
+function updateProgress(){
+  var inputs = document.querySelectorAll('.q:not(.filtered) input.blank');
+  var answered = 0;
+  for (var i = 0; i < inputs.length; i++) if (inputs[i].value.trim()) answered++;
+  var pct = inputs.length ? Math.round(answered * 100 / inputs.length) : 0;
+  $('done').textContent = answered;
+  $('pbar').style.width = pct + '%';
+}
+
+function onInput(e){
+  if (state.graded) markStale(e && e.target);
+  updateProgress();
+  save();
+}
+
+/* 批改后修改某一空：只让这一题“待重新批改”，其他题的批改结果继续保留 */
+function markStale(inp){
+  if (inp && inp.closest){
+    var qEl = inp.closest('.q');
+    if (qEl){
+      qEl.classList.remove('graded','ok','bad');
+      var ins = qEl.querySelectorAll('input.blank');
+      for (var i = 0; i < ins.length; i++) ins[i].classList.remove('ok','bad');
+      qEl.querySelector('.flag').innerHTML = '';
+    }
+  }
+  var s = $('scStale');
+  if (s) s.style.display = 'block';
+}
+
+function clearGrading(){
+  state.graded = false;
+  var qs = document.querySelectorAll('.q');
+  for (var i = 0; i < qs.length; i++){
+    qs[i].classList.remove('graded','ok','bad','hidden');
+    var ins = qs[i].querySelectorAll('input.blank');
+    for (var j = 0; j < ins.length; j++) ins[j].classList.remove('ok','bad');
+    qs[i].querySelector('.flag').innerHTML = '';
+  }
+  var secs = document.querySelectorAll('section.ch');
+  for (var s = 0; s < secs.length; s++) secs[s].classList.remove('hidden');
+  $('score').classList.remove('show');
+  var st = $('scStale');
+  if (st) st.style.display = 'none';
+  try { localStorage.removeItem(GRADE_KEY); } catch(e){}
+  $('btnWrong').disabled = true;
+  $('btnWrong').textContent = '只看错题';
+  state.wrongOnly = false;
+}
+
+function grade(silent){
+  var qs = document.querySelectorAll('.q:not(.filtered)');
+  var correct = 0, total = qs.length;
+  var perCh = {};
+  for (var i = 0; i < qs.length; i++){
+    var qi = parseInt(qs[i].dataset.i, 10);
+    var q = DATA[qi];
+    var ins = qs[i].querySelectorAll('input.blank');
+    var allOk = true, wrongTxt = [];
+    for (var b = 0; b < ins.length; b++){
+      var alts = q.answers[b] || [''];
+      var ok = isRight(ins[b].value, alts);
+      ins[b].classList.remove('ok','bad');
+      ins[b].classList.add(ok ? 'ok' : 'bad');
+      if (!ok){
+        allOk = false;
+        wrongTxt.push('第' + (b + 1) + '空应为「' + alts[0] + '」');
+      }
+    }
+    var flag = qs[i].querySelector('.flag');
+    qs[i].classList.add('graded');
+    if (allOk){
+      correct++;
+      qs[i].classList.remove('bad'); qs[i].classList.add('ok');
+      flag.textContent = '✔ 正确';
+    } else {
+      qs[i].classList.remove('ok'); qs[i].classList.add('bad');
+      flag.innerHTML = (ins.length === 1
+        ? '✘ 正确答案：' + esc(q.display)
+        : '✘ ' + wrongTxt.map(esc).join('；') + '　<span class="right">正确答案：' + esc(q.display) + '</span>');
+    }
+    perCh[q.ch] = perCh[q.ch] || {ok:0, n:0};
+    perCh[q.ch].n++;
+    if (allOk) perCh[q.ch].ok++;
+  }
+  state.graded = true;
+
+  $('scBig').textContent = correct;
+  $('scTotal').textContent = total;
+  var rate = Math.round(correct * 100 / total);
+  var gradeTxt = rate >= 90 ? '优秀，重点已掌握' : rate >= 75 ? '良好，错题再过一遍' :
+                 rate >= 60 ? '及格，建议重点回看错题' : '需要加强，先看错题再重做';
+  $('scGrade').textContent = '（' + rate + '%）' + gradeTxt;
+  var html = '';
+  for (var ch in perCh){
+    html += '<span>第 ' + ch + ' 章 <b>' + perCh[ch].ok + '</b>/' + perCh[ch].n + '</span>';
+  }
+  $('scCh').innerHTML = html;
+  $('score').classList.add('show');
+
+  try {
+    localStorage.setItem(STORE + '-sum', JSON.stringify({correct: correct, total: total, at: Date.now()}));
+  } catch(e){}
+  $('btnWrong').disabled = (correct === total);
+  var st = $('scStale');
+  if (st) st.style.display = 'none';
+  saveGrade();
+  if (state.wrongOnly) applyWrongOnly(true);
+  if (!silent) window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function buildChips(){
+  var box = $('chips');
+  if (!box) return;
+  var counts = {};
+  for (var i = 0; i < DATA.length; i++) counts[DATA[i].ch] = (counts[DATA[i].ch] || 0) + 1;
+  var html = '<button class="chip on" data-f="all">全部 ' + DATA.length + '</button>';
+  for (var c = 1; c <= 8; c++){
+    if (!counts[c]) continue;
+    html += '<button class="chip" data-f="' + c + '">第' + c + '章 ' + counts[c] + '</button>';
+  }
+  box.innerHTML = html;
+  box.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!b) return;
+    setFilter(b.dataset.f);
+  });
+}
+
+function setFilter(v, quiet){
+  curFilter = v;
+  var qs = document.querySelectorAll('.q');
+  for (var i = 0; i < qs.length; i++){
+    var ch = DATA[+qs[i].dataset.i].ch;
+    qs[i].classList.toggle('filtered', v !== 'all' && String(ch) !== String(v));
+  }
+  var chips = document.querySelectorAll('.chip');
+  for (var j = 0; j < chips.length; j++){
+    chips[j].classList.toggle('on', chips[j].dataset.f === String(v));
+  }
+  var secs = document.querySelectorAll('section.ch');
+  for (var k = 0; k < secs.length; k++){
+    var vis = secs[k].querySelectorAll('.q:not(.filtered)').length;
+    secs[k].style.display = vis ? '' : 'none';
+  }
+  if (!quiet) clearGrading();
+  updateProgress();
+  try { localStorage.setItem(STORE + '-filter', String(v)); } catch(e){}
+}
+
+function applyWrongOnly(on){
+  var qs = document.querySelectorAll('.q');
+  for (var i = 0; i < qs.length; i++){
+    qs[i].classList.toggle('hidden', on && qs[i].classList.contains('ok'));
+  }
+  var secs = document.querySelectorAll('section.ch');
+  for (var j = 0; j < secs.length; j++){
+    var visible = secs[j].querySelectorAll('.q:not(.hidden)').length;
+    secs[j].classList.toggle('hidden', on && visible === 0);
+  }
+}
+
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+$('btnSubmit').addEventListener('click', function(){
+  var empty = 0;
+  var inputs = document.querySelectorAll('input.blank');
+  for (var i = 0; i < inputs.length; i++) if (!inputs[i].value.trim()) empty++;
+  grade();
+  toast(empty ? '已批改，还有 ' + empty + ' 个空未填' : '已批改：全部填完');
+});
+
+$('btnReset').addEventListener('click', function(){
+  if (!confirm('清空本页所有答案重新开始？')) return;
+  var inputs = document.querySelectorAll('input.blank');
+  for (var i = 0; i < inputs.length; i++) inputs[i].value = '';
+  try { localStorage.removeItem(STORE); } catch(e){}
+  clearGrading();
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+if (SHUFFLE && $('btnShuffle')){
+  $('btnShuffle').style.display = '';
+  $('btnShuffle').addEventListener('click', function(){
+    try { localStorage.removeItem(STORE); localStorage.removeItem(GRADE_KEY); } catch(e){}
+    clearGrading();
+    render();
+    window.scrollTo({top:0, behavior:'smooth'});
+    toast('已重新打乱 61 题，答案已清空');
+  });
+}
+
+$('btnWrong').addEventListener('click', function(){
+  state.wrongOnly = !state.wrongOnly;
+  applyWrongOnly(state.wrongOnly);
+  this.textContent = state.wrongOnly ? '显示全部' : '只看错题';
+  saveGrade();
+});
+
+render();
+
+</script>
+</body>
+</html>
