@@ -116,7 +116,7 @@
   body.brief .qa .abody .sum{margin-top:0}
 </style>
 </head>
-<body>
+<body data-fav="disc">
 <header>
   <div class="bar">
     <div class="brand">第 8 章 项目质量管理<small>4 题 · 答案收起</small></div>
@@ -125,7 +125,7 @@
     <button id="btnNone">全部收起</button>
     <button id="btnBrief">只看概述版</button>
   </div>
-  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="论述-目录.html">目录</a><span class="sep">·</span><a href="论述-7-第7章-项目成本管理.html">‹ 第 7 章</a><span class="sep">·</span><span class="cur">第 8 章 项目质量管理</span><span class="sep">·</span><a href="论述-全部32题.html">全部 32 题</a><span class="sep">·</span><a href="名词解释-目录.html">名词解释</a><span class="sep">·</span><a href="填空题-目录.html">填空题</a></div></nav>
+  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="论述-目录.html">目录</a><span class="sep">·</span><a href="论述-7-第7章-项目成本管理.html">‹ 第 7 章</a><span class="sep">·</span><span class="cur">第 8 章 项目质量管理</span><span class="sep">·</span><a href="论述-全部32题.html">全部 32 题</a><span class="sep">·</span><a href="名词解释-目录.html">名词解释</a><span class="sep">·</span><a href="填空题-目录.html">填空题</a><span class="sep">·</span><a href="收藏.html">收藏</a></div></nav>
 </header>
 <main><details class="qa" data-id="8-1"><summary><span class="no">1</span><span class="qt">请比较“管理质量”与“控制质量”在目标、执行时机和主要活动上的区别，并说明两者如何共同保障项目质量。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>管理质量（质量保证）的目标是改进项目过程，确保采用正确的方法，属于预防性活动，贯穿整个项目，主要手段包括质量审计、过程分析和基准对照；</li><li>控制质量的目标是验证可交付成果是否符合质量标准，属于检查性活动，在执行过程中持续进行，主要手段包括测试、检查和审查。</li><li>前者面向未来，防止缺陷产生；后者面向当前，发现并纠正缺陷。两者相辅相成：管理质量提升过程能力，减少控制质量中的问题；控制质量提供数据反馈，驱动管理质量的持续改进。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①管理质量＝质量保证：靠审计与过程分析确保方法正确，预防性、贯穿全程，面向过程；②控制质量：靠测试与检查判断成果是否合格，面向结果、发现缺陷；③前者减少缺陷产生，后者提供反馈，二者相辅相成。</span></div></div></details><details class="qa" data-id="8-2"><summary><span class="no">2</span><span class="qt">帕累托图和因果图（鱼骨图）是两种常用质量工具。请分别说明其用途、图形特点，并举例说明在IT项目缺陷分析中如何配合使用。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>帕累托图是柱状图加累计百分比曲线，用于识别“关键的少数”问题（遵循80/20法则）。例如，在系统测试中发现100个缺陷，帕累托图显示前3类缺陷（如登录失败、数据丢失、界面错位）占80%，应优先解决。</li><li>因果图（鱼骨图）以“问题”为鱼头，从人、机、料、法、环等维度分析根本原因。例如，针对“登录失败”问题，鱼骨图可揭示原因包括：密码策略过严（法）、服务器响应慢（机）、用户操作错误（人）等。</li><li>两者配合：先用帕累托聚焦重点问题，再用因果图深挖根源，实现高效质量改进。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①帕累托图＝柱状图＋累计百分比，按80/20找“关键的少数”，优先解决占80%的前几类缺陷；②鱼骨图以问题为鱼头，从人机料法环找根因；③先用帕累托聚焦重点，再用鱼骨深挖原因，形成改进闭环。</span></div></div></details><details class="qa" data-id="8-3"><summary><span class="no">3</span><span class="qt">为什么不能仅靠测试保证质量？请从质量管理哲学角度，论述如何在IT项目中构建真正的质量保障体系。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><p class="alead">测试能够发现缺陷，但不能证明产品不存在缺陷；尽早开展评审和测试，有助于预防和及早发现问题。质量还需要通过合理的过程和持续改进加以保障。构建保障体系需：</p><ol><li>事前：制定编码规范、设计评审流程（预防）；</li><li>事中：开展质量审计、同行评审和测试，及时发现问题并改进过程；</li><li>事后：分析缺陷根因，优化流程（改进）。“质量是造出来的，不是检出来的”。IT项目应将质量内建于开发流程，而非依赖最后测试。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">测试只能发现缺陷，不能证明无缺陷。①事前：编码规范、设计评审（预防）；②事中：质量审计、同行评审、测试并及时改进过程；③事后：缺陷根因分析、优化流程。质量是造出来的，不是检出来的。</span></div></div></details><details class="qa" data-id="8-4"><summary><span class="no">4</span><span class="qt">在质量控制中，统计抽样为什么可以减少检查工作量？请说明使用统计抽样时应注意的问题。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>统计抽样是从总体中选取部分样本进行检查，并利用样本信息判断总体情况，因而可以减少逐项检查的时间和成本。</li><li>样本应具有代表性，抽取方法和样本量应结合质量要求、可接受误差及风险确定，避免只挑选容易通过的对象。</li><li>抽样结果存在不确定性，样本全部合格不代表总体绝无缺陷；对关键或高风险项目，应根据要求采用更严格的检查，必要时进行全检。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①从总体抽取样本推断总体，减少逐项检查的时间与成本；②样本须有代表性，抽样方法与样本量按质量要求、可接受误差与风险确定，避免只挑易过的对象；③抽样有不确定性，关键或高风险项应加严或全检。</span></div></div></details></main>
 <footer class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 40px">
@@ -171,5 +171,6 @@ document.addEventListener('keydown', function(e){
   if (e.key === 'e' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); boxes.forEach(function(b){ b.open = true; }); save(); }
 });
 </script>
+<script src="fav.js"></script>
 </body>
 </html>
