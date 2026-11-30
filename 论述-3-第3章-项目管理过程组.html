@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章 项目管理过程组 · 论述题（4 题）</title>
+<style>
+  :root{ --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa; --ok:#1f7a4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff; transition:.15s}
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap}
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+
+  main{max-width:900px; margin:0 auto; padding:22px 18px 70px}
+
+  .qa{background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 10px;
+    overflow:hidden; transition:border-color .15s, box-shadow .15s}
+  .qa:hover{border-color:#b9c9d9; box-shadow:0 2px 10px rgba(18,58,94,.06)}
+  .qa[open]{border-color:#9db2c7; box-shadow:0 4px 16px rgba(18,58,94,.08)}
+  .qa summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:13px 15px; outline:none;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::marker{display:none}
+  .qa .no{flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:2px}
+  .qa .qt{flex:1 1 auto; font-weight:600; color:#1e2329}
+  .qa .chev{flex:0 0 auto; color:#8aa0b6; font-size:12px; padding-top:3px; transition:transform .2s}
+  .qa[open] .chev{transform:rotate(180deg); color:var(--navy)}
+  .qa summary:hover .qt{color:var(--navy)}
+  .qa .abody{
+    border-top:1px dashed var(--line); margin:0 15px; padding:12px 0 14px;
+    animation:reveal .18s ease-out;
+  }
+  @keyframes reveal{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
+  .qa .abody ol{margin:0; padding-left:20px}
+  .qa .abody li{margin:0 0 6px}
+  .qa .abody li:last-child{margin-bottom:0}
+  .qa .abody li::marker{color:var(--accent); font-weight:700}
+  .qa .abody .lead{font-size:12px; color:#8a9bab; margin:-2px 0 8px}
+  .qa .abody .ai{margin-top:11px; padding:9px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px;
+    display:flex; gap:8px; align-items:flex-start}
+  .qa .abody .ai .tag{flex:0 0 auto; font-size:11px; line-height:18px; color:#2f7a45;
+    background:#e2f2e4; border-radius:10px; padding:0 9px; font-weight:700; margin-top:1px}
+  .qa .abody .ai .txt{flex:1 1 auto; font-size:14px; color:#1f4430; line-height:1.66}
+  body.brief .qa .abody .lead, body.brief .qa .abody ol{display:none}
+  body.brief .qa .abody{padding-top:10px; border-top:0}
+  body.brief .qa .abody .ai{margin-top:0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; transition:.15s}
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .hero{background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px; padding:24px 26px; margin-bottom:22px}
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+
+  @media print{
+    header,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .qa{break-inside:avoid; border:1px solid #ccc}
+    .qa .abody{display:block}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+  }
+
+  .qa .abody .alead{margin:0 0 8px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul{margin:5px 0 2px; padding-left:18px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul li{margin:2px 0}
+  .qa .abody ol li ul li::marker{color:#8aa0b6}
+  .qa .abody .sum{margin-top:11px; padding:10px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px}
+  .qa .abody .sum .tag{display:inline-block; font-size:11px; color:#2f7a45; background:#e2f2e4;
+    border-radius:10px; padding:1px 9px; font-weight:700; margin-right:8px; vertical-align:1px}
+  .qa .abody .sum .txt{font-size:14px; color:#1f4430; line-height:1.72}
+  body.brief .qa .abody .lead, body.brief .qa .abody > ol,
+  body.brief .qa .abody .alead{display:none}
+  body.brief .qa .abody{border-top:0; padding-top:10px}
+  body.brief .qa .abody .sum{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">第 3 章 项目管理过程组<small>4 题 · 答案收起</small></div>
+    <div class="prog">已展开 <b id="seen">0</b> / <span>4</span></div>
+    <button id="btnAll" class="primary">全部展开</button>
+    <button id="btnNone">全部收起</button>
+    <button id="btnBrief">只看概述版</button>
+  </div>
+  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="论述-目录.html">目录</a><span class="sep">·</span><a href="论述-2-第2章-IT项目环境.html">‹ 第 2 章</a><span class="sep">·</span><span class="cur">第 3 章 项目管理过程组</span><span class="sep">·</span><a href="论述-4-第4章-项目整合管理.html">第 4 章 ›</a><span class="sep">·</span><a href="论述-全部32题.html">全部 32 题</a><span class="sep">·</span><a href="名词解释-目录.html">名词解释</a><span class="sep">·</span><a href="填空题-目录.html">填空题</a></div></nav>
+</header>
+<main><details class="qa" data-id="3-1"><summary><span class="no">1</span><span class="qt">五大过程组是否必须按顺序执行？请结合预测型项目与敏捷项目的实际运作说明过程组如何交叉迭代。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>五大过程组（启动、规划、执行、监控、收尾）描述的是管理活动的类型，而非必须线性执行的阶段。五大过程组在项目中反复交叉、迭代出现，尤其在不确定性高的IT项目中，这种灵活性至关重要。</li><li>在预测型项目中，虽大致按顺序推进，但监控过程组贯穿始终，随时跟踪偏差并触发变更；</li><li>在敏捷项目中，这一特点更为明显：每个Sprint（2–4周迭代）都包含一个微型生命周期——先规划本次迭代任务，再执行开发，每日站会进行监控，最后通过评审和回顾完成小收尾。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①过程组是管理活动类型而非阶段，会反复交叉迭代；②预测型大致按序推进，但监控贯穿始终、随时纠偏；③敏捷每个Sprint内含微型生命周期（规划—执行—每日站会监控—评审回顾），交叉更明显。</span></div></div></details><details class="qa" data-id="3-2"><summary><span class="no">2</span><span class="qt">在JWD咨询公司的两个案例中，传统方法与敏捷方法在“规划”和“变更处理”上有何本质区别？哪种更适合需求不明确的IT项目？</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>在JWD项目1（传统方法）中，团队在项目初期就制定了完整的WBS、甘特图和预算，形成固定基线，后续变更需走正式流程，成本高、周期长；</li><li>而在JWD项目2（敏捷方法）中，团队仅制定高层路线图和近期Sprint计划，远期需求保持灵活，客户可随时提出新需求，经产品负责人排序后纳入后续迭代；</li><li>对于需求不明确、技术探索性强或市场变化快的IT项目（如新移动App开发），敏捷方法更合适，因为它强调快速交付、持续反馈和拥抱变化，能有效降低因需求误判导致的失败风险。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①传统：初期制定完整WBS、甘特图与预算形成基线，变更走正式流程，成本高、周期长；②敏捷：只做高层路线图与近期Sprint计划，需求灵活，由产品负责人排序后纳入后续迭代；③需求不清、探索性强的IT项目更适合敏捷。</span></div></div></details><details class="qa" data-id="3-3"><summary><span class="no">3</span><span class="qt">“监控过程组贯穿项目始终”这一说法是否适用于敏捷项目？请结合Scrum框架中的具体实践加以说明。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><p class="alead">这一说法同样适用于敏捷项目，但其体现方式更加频繁和持续。在Scrum中：</p><ol><li>每日站会是微型监控，同步进度、识别障碍</li><li>Sprint评审会监控可交付成果是否符合预期</li><li>Sprint回顾会监控过程有效性并改进</li><li>产品待办列表梳理持续监控需求优先级。可见，敏捷通过高频、短周期的反馈机制，使监控从“阶段性检查”变为“持续流”，更契合IT项目不确定性高的特点。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">适用且更频繁：①每日站会＝微型监控，同步进度、识别障碍；②Sprint评审监控成果是否符合预期；③Sprint回顾监控过程有效性并改进；④产品待办梳理持续监控优先级。监控由“阶段性检查”变为“持续流”。</span></div></div></details><details class="qa" data-id="3-4"><summary><span class="no">4</span><span class="qt">请简述Scrum中产品负责人、ScrumMaster（敏捷教练）和开发团队的主要职责，并说明三者如何协作。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>产品负责人关注商业价值，明确产品需求并排列产品待办事项的优先级</li><li>ScrumMaster（敏捷教练）促进协作，帮助团队遵循Scrum并移除障碍</li><li>开发团队以自组织、跨职能的方式完成开发、测试等工作，交付可用的产品增量</li><li>三者通过共同理解目标、协商迭代工作和及时反馈形成配合：产品负责人明确价值方向，团队决定具体实现，敏捷教练支持有效协作。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①产品负责人：定价值方向、明确需求、排待办优先级；②Scrum Master：促进协作、维护Scrum规则、移除障碍；③开发团队：自组织、跨职能，交付可用增量；④三者靠共同目标、协商迭代工作与及时反馈配合。</span></div></div></details></main>
+<footer class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 40px">
+  答案默认收起：点题目展开。每题两个版本——参考答案（完整）与概述版（按点编号、可直接作答）。
+  「只看概述版」隐藏完整答案，Ctrl+E 一键全展开；展开状态会记住。
+</footer>
+<script>
+var KEY = 'spm-disc-ch3';
+var boxes = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+function save(){
+  var ids = boxes.filter(function(b){ return b.open; }).map(function(b){ return b.dataset.id; });
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch(e){}
+  update();
+}
+function update(){
+  var n = boxes.filter(function(b){ return b.open; }).length;
+  var el = document.getElementById('seen');
+  if (el) el.textContent = n;
+}
+boxes.forEach(function(b){ b.addEventListener('toggle', save); });
+document.getElementById('btnAll').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = true; }); save(); });
+document.getElementById('btnNone').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = false; }); save(); });
+
+var briefBtn = document.getElementById('btnBrief');
+var BRIEF_KEY = KEY + '-brief';
+function applyBrief(on){
+  document.body.classList.toggle('brief', on);
+  briefBtn.textContent = on ? '显示完整答案' : '只看概述版';
+  try { localStorage.setItem(BRIEF_KEY, on ? '1' : '0'); } catch(e){}
+}
+briefBtn.addEventListener('click', function(){ applyBrief(!document.body.classList.contains('brief')); });
+
+(function restore(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){ var ids = JSON.parse(raw); boxes.forEach(function(b){ if (ids.indexOf(b.dataset.id) >= 0) b.open = true; }); }
+    if (localStorage.getItem(BRIEF_KEY) === '1') applyBrief(true);
+  } catch(e){}
+  update();
+})();
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'e' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); boxes.forEach(function(b){ b.open = true; }); save(); }
+});
+</script>
+</body>
+</html>

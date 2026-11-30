@@ -174,8 +174,7 @@
     .hero{padding:18px}
   }
 
-  .sections{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:4px}
-  @media (max-width:820px){ .sections{grid-template-columns:1fr} }
+  .sections{display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:16px; margin-top:4px}
   .sec{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px;
     text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:10px;
     border-top:4px solid var(--navy); transition:.18s; position:relative}
@@ -197,12 +196,12 @@
 <main>
   <div class="hero">
     <h1>软件项目管理 · 期末练习</h1>
-    <p>两部分：填空题（自动判分）与名词解释（答案收起，可看精简作答）。选一个开始。</p>
+    <p>三部分：填空题（自动判分）、名词解释与论述题（答案收起，附可直接作答的精简版）。</p>
     <div class="kpi">
-      <div><b>94</b>题（61＋33）</div>
+      <div><b>126</b>题（61＋33＋32）</div>
       <div><b>8</b>章</div>
-      <div><b>2</b>个部分</div>
-      <div><b>30</b>分（填空 10 ＋ 名解 20）</div>
+      <div><b>3</b>个部分</div>
+      <div><b>70</b>分（10＋20＋40）</div>
     </div>
   </div>
 
@@ -232,10 +231,23 @@
       <div class="acc">5 题 / 试卷</div>
       <div class="go">进入名词解释 →</div>
     </a>
+
+    <a class="sec" href="论述-目录.html">
+      <div class="kicker">第三部分</div>
+      <h2>论述题</h2>
+      <div class="nums">
+        <div><b>32</b>题</div>
+        <div><b>8</b>章</div>
+        <div><b>40</b>分</div>
+      </div>
+      <p class="desc">答案默认收起。每题给完整参考答案 + 按点编号的「概述版」，可直接抄到卷面。</p>
+      <div class="acc">5 题 / 试卷</div>
+      <div class="go">进入论述题 →</div>
+    </a>
   </div>
 
   <p class="hint">
-    建议：先用填空题按章过关（每章 ≥ 80%），再用名词解释过两遍（第二遍只看精简作答），最后「整套」和「随机」各限时做一次。
+    建议：填空题按章过关（每章 ≥ 80%）→ 名词解释过两遍（第二遍只看精简作答）→ 论述题过两遍（第二遍只看概述版）→ 最后「整套」和「随机」各限时做一次。
   </p>
 </main>
 <script>

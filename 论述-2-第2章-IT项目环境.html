@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章 IT 项目环境 · 论述题（4 题）</title>
+<style>
+  :root{ --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa; --ok:#1f7a4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff; transition:.15s}
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap}
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+
+  main{max-width:900px; margin:0 auto; padding:22px 18px 70px}
+
+  .qa{background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 10px;
+    overflow:hidden; transition:border-color .15s, box-shadow .15s}
+  .qa:hover{border-color:#b9c9d9; box-shadow:0 2px 10px rgba(18,58,94,.06)}
+  .qa[open]{border-color:#9db2c7; box-shadow:0 4px 16px rgba(18,58,94,.08)}
+  .qa summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:13px 15px; outline:none;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::marker{display:none}
+  .qa .no{flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:2px}
+  .qa .qt{flex:1 1 auto; font-weight:600; color:#1e2329}
+  .qa .chev{flex:0 0 auto; color:#8aa0b6; font-size:12px; padding-top:3px; transition:transform .2s}
+  .qa[open] .chev{transform:rotate(180deg); color:var(--navy)}
+  .qa summary:hover .qt{color:var(--navy)}
+  .qa .abody{
+    border-top:1px dashed var(--line); margin:0 15px; padding:12px 0 14px;
+    animation:reveal .18s ease-out;
+  }
+  @keyframes reveal{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
+  .qa .abody ol{margin:0; padding-left:20px}
+  .qa .abody li{margin:0 0 6px}
+  .qa .abody li:last-child{margin-bottom:0}
+  .qa .abody li::marker{color:var(--accent); font-weight:700}
+  .qa .abody .lead{font-size:12px; color:#8a9bab; margin:-2px 0 8px}
+  .qa .abody .ai{margin-top:11px; padding:9px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px;
+    display:flex; gap:8px; align-items:flex-start}
+  .qa .abody .ai .tag{flex:0 0 auto; font-size:11px; line-height:18px; color:#2f7a45;
+    background:#e2f2e4; border-radius:10px; padding:0 9px; font-weight:700; margin-top:1px}
+  .qa .abody .ai .txt{flex:1 1 auto; font-size:14px; color:#1f4430; line-height:1.66}
+  body.brief .qa .abody .lead, body.brief .qa .abody ol{display:none}
+  body.brief .qa .abody{padding-top:10px; border-top:0}
+  body.brief .qa .abody .ai{margin-top:0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; transition:.15s}
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .hero{background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px; padding:24px 26px; margin-bottom:22px}
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+
+  @media print{
+    header,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .qa{break-inside:avoid; border:1px solid #ccc}
+    .qa .abody{display:block}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+  }
+
+  .qa .abody .alead{margin:0 0 8px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul{margin:5px 0 2px; padding-left:18px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul li{margin:2px 0}
+  .qa .abody ol li ul li::marker{color:#8aa0b6}
+  .qa .abody .sum{margin-top:11px; padding:10px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px}
+  .qa .abody .sum .tag{display:inline-block; font-size:11px; color:#2f7a45; background:#e2f2e4;
+    border-radius:10px; padding:1px 9px; font-weight:700; margin-right:8px; vertical-align:1px}
+  .qa .abody .sum .txt{font-size:14px; color:#1f4430; line-height:1.72}
+  body.brief .qa .abody .lead, body.brief .qa .abody > ol,
+  body.brief .qa .abody .alead{display:none}
+  body.brief .qa .abody{border-top:0; padding-top:10px}
+  body.brief .qa .abody .sum{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">第 2 章 IT 项目环境<small>4 题 · 答案收起</small></div>
+    <div class="prog">已展开 <b id="seen">0</b> / <span>4</span></div>
+    <button id="btnAll" class="primary">全部展开</button>
+    <button id="btnNone">全部收起</button>
+    <button id="btnBrief">只看概述版</button>
+  </div>
+  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="论述-目录.html">目录</a><span class="sep">·</span><a href="论述-1-第1章-项目管理概述.html">‹ 第 1 章</a><span class="sep">·</span><span class="cur">第 2 章 IT 项目环境</span><span class="sep">·</span><a href="论述-3-第3章-项目管理过程组.html">第 3 章 ›</a><span class="sep">·</span><a href="论述-全部32题.html">全部 32 题</a><span class="sep">·</span><a href="名词解释-目录.html">名词解释</a><span class="sep">·</span><a href="填空题-目录.html">填空题</a></div></nav>
+</header>
+<main><details class="qa" data-id="2-1"><summary><span class="no">1</span><span class="qt">请阐述系统管理的“三球模型”，并说明若只关注“技术球”而忽视“业务球”和“组织球”可能导致什么后果。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>系统管理的“三球模型”指出，任何IT项目都涉及三个相互制约的维度：技术球（系统功能、性能、可靠性）、组织球（团队结构、沟通机制、文化适应性）和业务球（成本、进度、投资回报、战略匹配）。</li><li>成功的系统管理必须在这三者之间持续权衡。若只关注技术先进性，而忽视业务可行性（如预算超支、ROI低）或组织支撑力（如用户抵触、技能不足），即使系统功能强大，也可能因无人使用、无法维护或超出承受能力而失败。例如，某企业开发了AI客服系统，但未培训客服人员，导致上线后效率反而下降。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">三球＝技术球（功能、性能、可靠性）、组织球（团队结构、沟通、文化）、业务球（成本、进度、ROI、战略）。只重技术会忽视业务可行性与组织支撑，导致系统无人使用、无法维护或超出承受能力，功能再强也会失败。</span></div></div></details><details class="qa" data-id="2-2"><summary><span class="no">2</span><span class="qt">比较职能型、项目型和矩阵型组织结构对项目经理权限和资源获取能力的影响，并指出IT项目常采用哪种结构及原因。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>在职能型组织中，项目经理权限很弱，资源由部门经理控制，跨部门协调困难，适合小型、常规项目；</li><li>在项目型组织中，项目经理拥有高度决策权和专属团队，响应快但资源重复配置，项目结束后人员安置困难；</li><li>矩阵型组织（尤其是强矩阵）则折中两者，项目经理有一定权限，同时保留职能部门的专业支持。IT项目通常采用矩阵型结构，因为其需要跨职能协作（如开发、测试、运维）、技术深度与项目灵活性兼顾，且需求常变，需项目经理具备一定控制力以快速响应变化。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①职能型：项目经理权限弱、资源在部门，协调难，适合小型常规项目；②项目型：权限高、响应快，但资源重复、人员安置难；③矩阵型折中两者，IT项目多用强矩阵——需跨职能协作、兼顾专业深度与灵活性、需求常变。</span></div></div></details><details class="qa" data-id="2-3"><summary><span class="no">3</span><span class="qt">为什么说“技术先进≠项目成功”？请运用系统三球模型，分析一个IT项目因忽视组织或业务因素而失败的可能原因。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>技术只是三球之一。若忽视组织球（如员工技能不足、文化抵触）或业务球（如成本超支、ROI低），即使技术领先也会失败。</li><li>例如，某企业引入AI排班系统，算法精准（技术球强），但未培训调度员（组织球弱），且节省人力却引发劳资纠纷（业务球失衡），最终项目搁浅。成功需三球动态平衡：技术可行、组织可接受、业务可持续。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">技术只是三球之一。忽视组织球（技能不足、文化抵触）或业务球（成本超支、ROI低），技术再领先也会失败；如AI排班系统算法精准，但未培训调度员、引发劳资纠纷而搁浅。成功需技术可行、组织可接受、业务可持续。</span></div></div></details><details class="qa" data-id="2-4"><summary><span class="no">4</span><span class="qt">为什么应在项目阶段结束时开展管理评审？请说明主要评审内容及可能的决策结果。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>阶段管理评审是在重要阶段结束时设置的检查点，用于判断项目是否具备进入下一阶段的条件，避免问题和无效投入继续扩大。</li><li>主要评审阶段成果是否达到要求、项目进展和资源使用情况、后续成功的可能性，以及项目是否仍符合组织目标。</li><li>根据评审结果，可决定继续进入下一阶段、先整改再评审，或终止项目。通过阶段评审并不等于整个项目已经验收完成。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①阶段末设检查点，判断能否进入下一阶段，避免问题与无效投入扩大；②评审阶段成果、进展与资源使用、后续成功可能性、是否仍符合组织目标；③结论可为继续、整改后再评审或终止。通过阶段评审不等于项目验收完成。</span></div></div></details></main>
+<footer class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 40px">
+  答案默认收起：点题目展开。每题两个版本——参考答案（完整）与概述版（按点编号、可直接作答）。
+  「只看概述版」隐藏完整答案，Ctrl+E 一键全展开；展开状态会记住。
+</footer>
+<script>
+var KEY = 'spm-disc-ch2';
+var boxes = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+function save(){
+  var ids = boxes.filter(function(b){ return b.open; }).map(function(b){ return b.dataset.id; });
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch(e){}
+  update();
+}
+function update(){
+  var n = boxes.filter(function(b){ return b.open; }).length;
+  var el = document.getElementById('seen');
+  if (el) el.textContent = n;
+}
+boxes.forEach(function(b){ b.addEventListener('toggle', save); });
+document.getElementById('btnAll').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = true; }); save(); });
+document.getElementById('btnNone').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = false; }); save(); });
+
+var briefBtn = document.getElementById('btnBrief');
+var BRIEF_KEY = KEY + '-brief';
+function applyBrief(on){
+  document.body.classList.toggle('brief', on);
+  briefBtn.textContent = on ? '显示完整答案' : '只看概述版';
+  try { localStorage.setItem(BRIEF_KEY, on ? '1' : '0'); } catch(e){}
+}
+briefBtn.addEventListener('click', function(){ applyBrief(!document.body.classList.contains('brief')); });
+
+(function restore(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){ var ids = JSON.parse(raw); boxes.forEach(function(b){ if (ids.indexOf(b.dataset.id) >= 0) b.open = true; }); }
+    if (localStorage.getItem(BRIEF_KEY) === '1') applyBrief(true);
+  } catch(e){}
+  update();
+})();
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'e' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); boxes.forEach(function(b){ b.open = true; }); save(); }
+});
+</script>
+</body>
+</html>

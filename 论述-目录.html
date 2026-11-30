@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论述题 · 目录</title>
+<style>
+  :root{ --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa; --ok:#1f7a4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff; transition:.15s}
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap}
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+
+  main{max-width:900px; margin:0 auto; padding:22px 18px 70px}
+
+  .qa{background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 10px;
+    overflow:hidden; transition:border-color .15s, box-shadow .15s}
+  .qa:hover{border-color:#b9c9d9; box-shadow:0 2px 10px rgba(18,58,94,.06)}
+  .qa[open]{border-color:#9db2c7; box-shadow:0 4px 16px rgba(18,58,94,.08)}
+  .qa summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:13px 15px; outline:none;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::marker{display:none}
+  .qa .no{flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:2px}
+  .qa .qt{flex:1 1 auto; font-weight:600; color:#1e2329}
+  .qa .chev{flex:0 0 auto; color:#8aa0b6; font-size:12px; padding-top:3px; transition:transform .2s}
+  .qa[open] .chev{transform:rotate(180deg); color:var(--navy)}
+  .qa summary:hover .qt{color:var(--navy)}
+  .qa .abody{
+    border-top:1px dashed var(--line); margin:0 15px; padding:12px 0 14px;
+    animation:reveal .18s ease-out;
+  }
+  @keyframes reveal{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
+  .qa .abody ol{margin:0; padding-left:20px}
+  .qa .abody li{margin:0 0 6px}
+  .qa .abody li:last-child{margin-bottom:0}
+  .qa .abody li::marker{color:var(--accent); font-weight:700}
+  .qa .abody .lead{font-size:12px; color:#8a9bab; margin:-2px 0 8px}
+  .qa .abody .ai{margin-top:11px; padding:9px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px;
+    display:flex; gap:8px; align-items:flex-start}
+  .qa .abody .ai .tag{flex:0 0 auto; font-size:11px; line-height:18px; color:#2f7a45;
+    background:#e2f2e4; border-radius:10px; padding:0 9px; font-weight:700; margin-top:1px}
+  .qa .abody .ai .txt{flex:1 1 auto; font-size:14px; color:#1f4430; line-height:1.66}
+  body.brief .qa .abody .lead, body.brief .qa .abody ol{display:none}
+  body.brief .qa .abody{padding-top:10px; border-top:0}
+  body.brief .qa .abody .ai{margin-top:0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; transition:.15s}
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .hero{background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px; padding:24px 26px; margin-bottom:22px}
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+
+  @media print{
+    header,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .qa{break-inside:avoid; border:1px solid #ccc}
+    .qa .abody{display:block}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+  }
+
+  .qa .abody .alead{margin:0 0 8px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul{margin:5px 0 2px; padding-left:18px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul li{margin:2px 0}
+  .qa .abody ol li ul li::marker{color:#8aa0b6}
+  .qa .abody .sum{margin-top:11px; padding:10px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px}
+  .qa .abody .sum .tag{display:inline-block; font-size:11px; color:#2f7a45; background:#e2f2e4;
+    border-radius:10px; padding:1px 9px; font-weight:700; margin-right:8px; vertical-align:1px}
+  .qa .abody .sum .txt{font-size:14px; color:#1f4430; line-height:1.72}
+  body.brief .qa .abody .lead, body.brief .qa .abody > ol,
+  body.brief .qa .abody .alead{display:none}
+  body.brief .qa .abody{border-top:0; padding-top:10px}
+  body.brief .qa .abody .sum{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="crumb"><a href="总目录.html">← 总目录</a></div>
+    <h1>论述题 · 32 题</h1>
+    <p>答案默认收起。每题给两版：完整参考答案，以及按点编号的「概述版」，可直接抄到卷面上。</p>
+    <div class="kpi">
+      <div><b>32</b>题</div>
+      <div><b>8</b>章</div>
+      <div><b>5</b>题（试卷中）</div>
+      <div><b>40</b>分（试卷中）</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <a class="card wide" href="论述-全部32题.html">
+      <div class="ch-tag">整套</div>
+      <h3>全部 8 章 · 32 题</h3>
+      <div class="meta"><span>答案收起</span><span>适合最后过一遍</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-1-第1章-项目管理概述.html">
+      <div class="ch-tag">第 1 章</div>
+      <h3>项目管理概述</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-2-第2章-IT项目环境.html">
+      <div class="ch-tag">第 2 章</div>
+      <h3>IT 项目环境</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-3-第3章-项目管理过程组.html">
+      <div class="ch-tag">第 3 章</div>
+      <h3>项目管理过程组</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-4-第4章-项目整合管理.html">
+      <div class="ch-tag">第 4 章</div>
+      <h3>项目整合管理</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-5-第5章-项目范围管理.html">
+      <div class="ch-tag">第 5 章</div>
+      <h3>项目范围管理</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-6-第6章-项目进度管理.html">
+      <div class="ch-tag">第 6 章</div>
+      <h3>项目进度管理</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-7-第7章-项目成本管理.html">
+      <div class="ch-tag">第 7 章</div>
+      <h3>项目成本管理</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+    <a class="card" href="论述-8-第8章-项目质量管理.html">
+      <div class="ch-tag">第 8 章</div>
+      <h3>项目质量管理</h3>
+      <div class="meta"><span>4 题</span><span>答案收起</span></div>
+      <div class="go">开始过题 →</div>
+    </a>
+  </div>
+
+  <p class="hint">
+    建议：第一遍读完整答案理解逻辑，第二遍只看概述版默写要点，考前用「全部 32 题」快速过。<br>
+    <a href="名词解释-目录.html">← 名词解释</a>　<a href="填空题-目录.html">← 填空题</a>
+  </p>
+</main>
+</body>
+</html>

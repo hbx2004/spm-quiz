@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章 项目范围管理 · 论述题（4 题）</title>
+<style>
+  :root{ --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa; --ok:#1f7a4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff; transition:.15s}
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap}
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+
+  main{max-width:900px; margin:0 auto; padding:22px 18px 70px}
+
+  .qa{background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 10px;
+    overflow:hidden; transition:border-color .15s, box-shadow .15s}
+  .qa:hover{border-color:#b9c9d9; box-shadow:0 2px 10px rgba(18,58,94,.06)}
+  .qa[open]{border-color:#9db2c7; box-shadow:0 4px 16px rgba(18,58,94,.08)}
+  .qa summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:13px 15px; outline:none;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::marker{display:none}
+  .qa .no{flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:2px}
+  .qa .qt{flex:1 1 auto; font-weight:600; color:#1e2329}
+  .qa .chev{flex:0 0 auto; color:#8aa0b6; font-size:12px; padding-top:3px; transition:transform .2s}
+  .qa[open] .chev{transform:rotate(180deg); color:var(--navy)}
+  .qa summary:hover .qt{color:var(--navy)}
+  .qa .abody{
+    border-top:1px dashed var(--line); margin:0 15px; padding:12px 0 14px;
+    animation:reveal .18s ease-out;
+  }
+  @keyframes reveal{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
+  .qa .abody ol{margin:0; padding-left:20px}
+  .qa .abody li{margin:0 0 6px}
+  .qa .abody li:last-child{margin-bottom:0}
+  .qa .abody li::marker{color:var(--accent); font-weight:700}
+  .qa .abody .lead{font-size:12px; color:#8a9bab; margin:-2px 0 8px}
+  .qa .abody .ai{margin-top:11px; padding:9px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px;
+    display:flex; gap:8px; align-items:flex-start}
+  .qa .abody .ai .tag{flex:0 0 auto; font-size:11px; line-height:18px; color:#2f7a45;
+    background:#e2f2e4; border-radius:10px; padding:0 9px; font-weight:700; margin-top:1px}
+  .qa .abody .ai .txt{flex:1 1 auto; font-size:14px; color:#1f4430; line-height:1.66}
+  body.brief .qa .abody .lead, body.brief .qa .abody ol{display:none}
+  body.brief .qa .abody{padding-top:10px; border-top:0}
+  body.brief .qa .abody .ai{margin-top:0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; transition:.15s}
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .hero{background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px; padding:24px 26px; margin-bottom:22px}
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+
+  @media print{
+    header,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .qa{break-inside:avoid; border:1px solid #ccc}
+    .qa .abody{display:block}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+  }
+
+  .qa .abody .alead{margin:0 0 8px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul{margin:5px 0 2px; padding-left:18px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul li{margin:2px 0}
+  .qa .abody ol li ul li::marker{color:#8aa0b6}
+  .qa .abody .sum{margin-top:11px; padding:10px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px}
+  .qa .abody .sum .tag{display:inline-block; font-size:11px; color:#2f7a45; background:#e2f2e4;
+    border-radius:10px; padding:1px 9px; font-weight:700; margin-right:8px; vertical-align:1px}
+  .qa .abody .sum .txt{font-size:14px; color:#1f4430; line-height:1.72}
+  body.brief .qa .abody .lead, body.brief .qa .abody > ol,
+  body.brief .qa .abody .alead{display:none}
+  body.brief .qa .abody{border-top:0; padding-top:10px}
+  body.brief .qa .abody .sum{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">第 5 章 项目范围管理<small>4 题 · 答案收起</small></div>
+    <div class="prog">已展开 <b id="seen">0</b> / <span>4</span></div>
+    <button id="btnAll" class="primary">全部展开</button>
+    <button id="btnNone">全部收起</button>
+    <button id="btnBrief">只看概述版</button>
+  </div>
+  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="论述-目录.html">目录</a><span class="sep">·</span><a href="论述-4-第4章-项目整合管理.html">‹ 第 4 章</a><span class="sep">·</span><span class="cur">第 5 章 项目范围管理</span><span class="sep">·</span><a href="论述-6-第6章-项目进度管理.html">第 6 章 ›</a><span class="sep">·</span><a href="论述-全部32题.html">全部 32 题</a><span class="sep">·</span><a href="名词解释-目录.html">名词解释</a><span class="sep">·</span><a href="填空题-目录.html">填空题</a></div></nav>
+</header>
+<main><details class="qa" data-id="5-1"><summary><span class="no">1</span><span class="qt">请说明创建工作分解结构（WBS）的五个关键步骤，并解释“100%规则”的含义及其重要性。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>创建工作分解结构（WBS）的五个关键步骤是：<ul><li>依据范围说明书确定主要可交付成果；</li><li>将每个成果分解为子成果；</li><li>继续分解直至工作包层级（通常工作量不超过80小时）；</li><li>验证WBS是否覆盖全部需求且无重叠；</li><li>对每个元素编码并编写WBS词典（含负责人、验收标准等）。</li></ul></li><li>“100%规则”要求WBS必须包含且仅包含项目100%的工作范围，不多不少。这一规则是防止范围遗漏或蔓延的基础，也是后续准确估算成本、分配资源和监控进度的前提。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">五步：①按范围说明书确定主要可交付成果；②分解为子成果；③继续分解到工作包（≤80小时）；④验证覆盖全部需求且不重叠；⑤编码并编写WBS词典。100%规则＝WBS不多不少正好覆盖全部范围，是防遗漏与蔓延的基础。</span></div></div></details><details class="qa" data-id="5-2"><summary><span class="no">2</span><span class="qt">什么是范围蔓延？请结合一个IT项目实例，说明如何通过需求管理计划和变更控制流程有效防止范围蔓延。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>范围蔓延是指未经正式批准的项目范围持续增加，常由客户口头要求或团队自行“镀金”引起。</li><li>例如，某团队在开发OA系统时，客户临时要求增加“会议自动提醒”功能，开发人员直接实现，导致测试延期。</li><li>为防止此类问题证方法（如使用需求跟踪矩阵）；经CCB评估影响后批准，更新范围基准后再实施。<ul><li>应在规划阶段制定需求管理计划，明确需求收集、分析、跟踪和验</li><li>同时建立严格的变更控制流程：所有新增需求必须提交书面请求，</li></ul></li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">范围蔓延＝未经批准的范围扩大（客户口头要求、团队镀金）。①规划阶段制定需求管理计划，明确收集、分析、跟踪与验证方法（需求跟踪矩阵）；②所有新增走书面变更、CCB评估影响、更新范围基准后再实施。</span></div></div></details><details class="qa" data-id="5-3"><summary><span class="no">3</span><span class="qt">“需求模糊是IT项目失败的首要原因。”请从需求收集、定义到验证的全过程，论述如何系统性降低需求风险。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><p class="alead">需求模糊导致返工、超支、用户不满。系统性对策包括：</p><ol><li>收集阶段：采用访谈+原型+JAD工作坊，挖掘隐性需求；</li><li>定义阶段：编写详细需求规格说明书，明确包含/排除项；</li><li>跟踪阶段：建立需求跟踪矩阵，确保每条需求链接至设计、开发、测试；</li><li>验证阶段：通过UAT让用户确认，而非仅依赖内部测试。唯有闭环管理，才能将“我以为”变为“用户要”。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①收集：访谈＋原型＋JAD工作坊，挖掘隐性需求；②定义：编写需求规格说明书，明确包含项与排除项；③跟踪：需求跟踪矩阵链接设计、开发、测试用例；④验证：UAT由用户确认，而非只做内部测试。</span></div></div></details><details class="qa" data-id="5-4"><summary><span class="no">4</span><span class="qt">请比较产品范围与项目范围，并以一个软件开发项目为例说明：为什么功能清单不能代替完整的项目工作范围？</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>产品范围描述产品应具有的特征和功能；项目范围描述为交付该产品必须完成的全部工作，包括相关管理工作。</li><li>例如，预约系统的查询、预约和取消功能属于产品范围；需求调研、设计、开发、测试、部署和用户培训等属于项目工作范围。</li><li>功能清单只说明产品要具备什么，不能覆盖交付所需的全部工作。若以功能清单代替项目范围，容易遗漏测试、培训等工作，导致估算不足和交付困难。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①产品范围＝产品应具备的特征与功能；项目范围＝为交付它必须完成的全部工作（含测试、培训等）；②功能清单只说明产品有什么，不能覆盖交付所需工作，容易漏估算、漏验收，导致超支与延期。</span></div></div></details></main>
+<footer class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 40px">
+  答案默认收起：点题目展开。每题两个版本——参考答案（完整）与概述版（按点编号、可直接作答）。
+  「只看概述版」隐藏完整答案，Ctrl+E 一键全展开；展开状态会记住。
+</footer>
+<script>
+var KEY = 'spm-disc-ch5';
+var boxes = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+function save(){
+  var ids = boxes.filter(function(b){ return b.open; }).map(function(b){ return b.dataset.id; });
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch(e){}
+  update();
+}
+function update(){
+  var n = boxes.filter(function(b){ return b.open; }).length;
+  var el = document.getElementById('seen');
+  if (el) el.textContent = n;
+}
+boxes.forEach(function(b){ b.addEventListener('toggle', save); });
+document.getElementById('btnAll').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = true; }); save(); });
+document.getElementById('btnNone').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = false; }); save(); });
+
+var briefBtn = document.getElementById('btnBrief');
+var BRIEF_KEY = KEY + '-brief';
+function applyBrief(on){
+  document.body.classList.toggle('brief', on);
+  briefBtn.textContent = on ? '显示完整答案' : '只看概述版';
+  try { localStorage.setItem(BRIEF_KEY, on ? '1' : '0'); } catch(e){}
+}
+briefBtn.addEventListener('click', function(){ applyBrief(!document.body.classList.contains('brief')); });
+
+(function restore(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){ var ids = JSON.parse(raw); boxes.forEach(function(b){ if (ids.indexOf(b.dataset.id) >= 0) b.open = true; }); }
+    if (localStorage.getItem(BRIEF_KEY) === '1') applyBrief(true);
+  } catch(e){}
+  update();
+})();
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'e' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); boxes.forEach(function(b){ b.open = true; }); save(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章 项目管理概述 · 论述题（4 题）</title>
+<style>
+  :root{ --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa; --ok:#1f7a4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff; transition:.15s}
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap}
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+
+  main{max-width:900px; margin:0 auto; padding:22px 18px 70px}
+
+  .qa{background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 10px;
+    overflow:hidden; transition:border-color .15s, box-shadow .15s}
+  .qa:hover{border-color:#b9c9d9; box-shadow:0 2px 10px rgba(18,58,94,.06)}
+  .qa[open]{border-color:#9db2c7; box-shadow:0 4px 16px rgba(18,58,94,.08)}
+  .qa summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:13px 15px; outline:none;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::marker{display:none}
+  .qa .no{flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:2px}
+  .qa .qt{flex:1 1 auto; font-weight:600; color:#1e2329}
+  .qa .chev{flex:0 0 auto; color:#8aa0b6; font-size:12px; padding-top:3px; transition:transform .2s}
+  .qa[open] .chev{transform:rotate(180deg); color:var(--navy)}
+  .qa summary:hover .qt{color:var(--navy)}
+  .qa .abody{
+    border-top:1px dashed var(--line); margin:0 15px; padding:12px 0 14px;
+    animation:reveal .18s ease-out;
+  }
+  @keyframes reveal{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
+  .qa .abody ol{margin:0; padding-left:20px}
+  .qa .abody li{margin:0 0 6px}
+  .qa .abody li:last-child{margin-bottom:0}
+  .qa .abody li::marker{color:var(--accent); font-weight:700}
+  .qa .abody .lead{font-size:12px; color:#8a9bab; margin:-2px 0 8px}
+  .qa .abody .ai{margin-top:11px; padding:9px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px;
+    display:flex; gap:8px; align-items:flex-start}
+  .qa .abody .ai .tag{flex:0 0 auto; font-size:11px; line-height:18px; color:#2f7a45;
+    background:#e2f2e4; border-radius:10px; padding:0 9px; font-weight:700; margin-top:1px}
+  .qa .abody .ai .txt{flex:1 1 auto; font-size:14px; color:#1f4430; line-height:1.66}
+  body.brief .qa .abody .lead, body.brief .qa .abody ol{display:none}
+  body.brief .qa .abody{padding-top:10px; border-top:0}
+  body.brief .qa .abody .ai{margin-top:0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; transition:.15s}
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .hero{background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px; padding:24px 26px; margin-bottom:22px}
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+
+  @media print{
+    header,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .qa{break-inside:avoid; border:1px solid #ccc}
+    .qa .abody{display:block}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+  }
+
+  .qa .abody .alead{margin:0 0 8px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul{margin:5px 0 2px; padding-left:18px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul li{margin:2px 0}
+  .qa .abody ol li ul li::marker{color:#8aa0b6}
+  .qa .abody .sum{margin-top:11px; padding:10px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px}
+  .qa .abody .sum .tag{display:inline-block; font-size:11px; color:#2f7a45; background:#e2f2e4;
+    border-radius:10px; padding:1px 9px; font-weight:700; margin-right:8px; vertical-align:1px}
+  .qa .abody .sum .txt{font-size:14px; color:#1f4430; line-height:1.72}
+  body.brief .qa .abody .lead, body.brief .qa .abody > ol,
+  body.brief .qa .abody .alead{display:none}
+  body.brief .qa .abody{border-top:0; padding-top:10px}
+  body.brief .qa .abody .sum{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">第 1 章 项目管理概述<small>4 题 · 答案收起</small></div>
+    <div class="prog">已展开 <b id="seen">0</b> / <span>4</span></div>
+    <button id="btnAll" class="primary">全部展开</button>
+    <button id="btnNone">全部收起</button>
+    <button id="btnBrief">只看概述版</button>
+  </div>
+  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="论述-目录.html">目录</a><span class="sep">·</span><span class="cur">第 1 章 项目管理概述</span><span class="sep">·</span><a href="论述-2-第2章-IT项目环境.html">第 2 章 ›</a><span class="sep">·</span><a href="论述-全部32题.html">全部 32 题</a><span class="sep">·</span><a href="名词解释-目录.html">名词解释</a><span class="sep">·</span><a href="填空题-目录.html">填空题</a></div></nav>
+</header>
+<main><details class="qa" data-id="1-1"><summary><span class="no">1</span><span class="qt">为什么说“临时性”不等于“项目持续时间短”？请结合项目结束的三种常见情形说明。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>项目的“临时性”是指其具有明确的起点和终点，而非指项目持续时间的长短。例如，一个大型水电站建设项目可能历时十年，但它仍然是临时性的，因为一旦建成即告结束。</li><li>项目结束的常见情形包括：<ul><li>一是项目目标成功实现，正常收尾；</li><li>二是因组织战略调整，项目被主动终止；</li><li>三是因技术不可行、资源枯竭或风险过高而被动放弃。</li></ul></li><li>即使项目未能完成既定目标，也可以按照组织批准的流程正式终止；是否存在管理失误，应结合终止原因和管理过程另行评估。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①临时性指项目有明确的起点与终点，与工期长短无关（水电站建十年仍是临时性）；②结束的三种情形：目标实现正常收尾、战略调整主动终止、技术不可行或资源枯竭被动放弃。</span></div></div></details><details class="qa" data-id="1-2"><summary><span class="no">2</span><span class="qt">干系人管理为何被视为项目成功的关键因素？请从支持者与反对者两类干系人角度分析其影响。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>干系人管理是项目成功的核心，因为所有项目最终都要被干系人接受才能算成功。</li><li>支持者如发起人、客户和核心团队，能提供资源、授权和积极反馈，推动项目顺利进行。</li><li>潜在反对者如受流程变革影响的部门员工或质疑投入产出比的管理层，若未被及时识别和引导，可能消极抵制、拖延验收，甚至公开反对。</li><li>项目经理必须通过早期识别、分类分析、持续沟通和期望管理，将反对者转化为中立者或支持者，确保项目成果不仅技术上可行，更在组织中被接纳和使用。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①项目最终必须被干系人接受才算成功；②支持者（发起人、客户、核心团队）提供资源、授权与反馈，推动项目；③潜在反对者若未及时识别引导，会抵制、拖延验收；④项目经理须早期识别、分类沟通、管理期望，把反对者转为中立或支持。</span></div></div></details><details class="qa" data-id="1-3"><summary><span class="no">3</span><span class="qt">有人认为“项目成功就是按时、按预算、按范围交付”，你是否认同？请结合现代项目管理理念，论述项目成功的多维衡量标准。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>不完全认同。</li><li>传统“三重约束”是基础，但现代项目管理强调干系人满意才是终极标准。PMI指出，项目成功还需考虑：①商业价值实现（如ROI、战略对齐）；②干系人期望管理（尤其是关键用户）；③过程可持续性（如团队成长、知识沉淀）。</li><li>因此，项目经理应在满足三重约束的同时，持续沟通、验证价值，确保成果被接受并产生实际效益。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">不完全认同。三重约束只是基础，现代标准还包括：①商业价值实现（ROI、战略对齐）；②关键干系人满意；③过程可持续（团队成长、知识沉淀）。应在满足约束的同时持续验证价值，确保成果被接受。</span></div></div></details><details class="qa" data-id="1-4"><summary><span class="no">4</span><span class="qt">项目与日常运营在目标、持续方式和成果上有何区别？请各举一个IT领域的例子，并说明二者如何衔接。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>项目为交付独特的产品、服务或成果而开展，具有明确的起点和终点；日常运营是持续、重复地维持组织业务。</li><li>例如，开发并上线一个校园预约系统属于项目；上线后每日监控系统、处理服务请求属于运营。</li><li>项目成果通常需要移交运营，移交时应明确运维责任，提供必要文档和培训；运营中出现的重大升级需求又可能形成新项目。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①项目临时、独特、有明确终点；运营持续、重复、维持业务。②例：开发上线校园预约系统是项目，上线后每日运维是运营。③项目成果需移交运营（明确运维责任、文档与培训），运营中的重大升级又形成新项目。</span></div></div></details></main>
+<footer class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 40px">
+  答案默认收起：点题目展开。每题两个版本——参考答案（完整）与概述版（按点编号、可直接作答）。
+  「只看概述版」隐藏完整答案，Ctrl+E 一键全展开；展开状态会记住。
+</footer>
+<script>
+var KEY = 'spm-disc-ch1';
+var boxes = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+function save(){
+  var ids = boxes.filter(function(b){ return b.open; }).map(function(b){ return b.dataset.id; });
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch(e){}
+  update();
+}
+function update(){
+  var n = boxes.filter(function(b){ return b.open; }).length;
+  var el = document.getElementById('seen');
+  if (el) el.textContent = n;
+}
+boxes.forEach(function(b){ b.addEventListener('toggle', save); });
+document.getElementById('btnAll').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = true; }); save(); });
+document.getElementById('btnNone').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = false; }); save(); });
+
+var briefBtn = document.getElementById('btnBrief');
+var BRIEF_KEY = KEY + '-brief';
+function applyBrief(on){
+  document.body.classList.toggle('brief', on);
+  briefBtn.textContent = on ? '显示完整答案' : '只看概述版';
+  try { localStorage.setItem(BRIEF_KEY, on ? '1' : '0'); } catch(e){}
+}
+briefBtn.addEventListener('click', function(){ applyBrief(!document.body.classList.contains('brief')); });
+
+(function restore(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){ var ids = JSON.parse(raw); boxes.forEach(function(b){ if (ids.indexOf(b.dataset.id) >= 0) b.open = true; }); }
+    if (localStorage.getItem(BRIEF_KEY) === '1') applyBrief(true);
+  } catch(e){}
+  update();
+})();
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'e' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); boxes.forEach(function(b){ b.open = true; }); save(); }
+});
+</script>
+</body>
+</html>

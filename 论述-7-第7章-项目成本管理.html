@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章 项目成本管理 · 论述题（4 题）</title>
+<style>
+  :root{ --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa; --ok:#1f7a4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff; transition:.15s}
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap}
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+
+  main{max-width:900px; margin:0 auto; padding:22px 18px 70px}
+
+  .qa{background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 10px;
+    overflow:hidden; transition:border-color .15s, box-shadow .15s}
+  .qa:hover{border-color:#b9c9d9; box-shadow:0 2px 10px rgba(18,58,94,.06)}
+  .qa[open]{border-color:#9db2c7; box-shadow:0 4px 16px rgba(18,58,94,.08)}
+  .qa summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:13px 15px; outline:none;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::marker{display:none}
+  .qa .no{flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:2px}
+  .qa .qt{flex:1 1 auto; font-weight:600; color:#1e2329}
+  .qa .chev{flex:0 0 auto; color:#8aa0b6; font-size:12px; padding-top:3px; transition:transform .2s}
+  .qa[open] .chev{transform:rotate(180deg); color:var(--navy)}
+  .qa summary:hover .qt{color:var(--navy)}
+  .qa .abody{
+    border-top:1px dashed var(--line); margin:0 15px; padding:12px 0 14px;
+    animation:reveal .18s ease-out;
+  }
+  @keyframes reveal{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
+  .qa .abody ol{margin:0; padding-left:20px}
+  .qa .abody li{margin:0 0 6px}
+  .qa .abody li:last-child{margin-bottom:0}
+  .qa .abody li::marker{color:var(--accent); font-weight:700}
+  .qa .abody .lead{font-size:12px; color:#8a9bab; margin:-2px 0 8px}
+  .qa .abody .ai{margin-top:11px; padding:9px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px;
+    display:flex; gap:8px; align-items:flex-start}
+  .qa .abody .ai .tag{flex:0 0 auto; font-size:11px; line-height:18px; color:#2f7a45;
+    background:#e2f2e4; border-radius:10px; padding:0 9px; font-weight:700; margin-top:1px}
+  .qa .abody .ai .txt{flex:1 1 auto; font-size:14px; color:#1f4430; line-height:1.66}
+  body.brief .qa .abody .lead, body.brief .qa .abody ol{display:none}
+  body.brief .qa .abody{padding-top:10px; border-top:0}
+  body.brief .qa .abody .ai{margin-top:0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; transition:.15s}
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .hero{background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px; padding:24px 26px; margin-bottom:22px}
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+
+  @media print{
+    header,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .qa{break-inside:avoid; border:1px solid #ccc}
+    .qa .abody{display:block}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+  }
+
+  .qa .abody .alead{margin:0 0 8px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul{margin:5px 0 2px; padding-left:18px; font-size:14px; color:#44515f}
+  .qa .abody ol li ul li{margin:2px 0}
+  .qa .abody ol li ul li::marker{color:#8aa0b6}
+  .qa .abody .sum{margin-top:11px; padding:10px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px}
+  .qa .abody .sum .tag{display:inline-block; font-size:11px; color:#2f7a45; background:#e2f2e4;
+    border-radius:10px; padding:1px 9px; font-weight:700; margin-right:8px; vertical-align:1px}
+  .qa .abody .sum .txt{font-size:14px; color:#1f4430; line-height:1.72}
+  body.brief .qa .abody .lead, body.brief .qa .abody > ol,
+  body.brief .qa .abody .alead{display:none}
+  body.brief .qa .abody{border-top:0; padding-top:10px}
+  body.brief .qa .abody .sum{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">第 7 章 项目成本管理<small>4 题 · 答案收起</small></div>
+    <div class="prog">已展开 <b id="seen">0</b> / <span>4</span></div>
+    <button id="btnAll" class="primary">全部展开</button>
+    <button id="btnNone">全部收起</button>
+    <button id="btnBrief">只看概述版</button>
+  </div>
+  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="论述-目录.html">目录</a><span class="sep">·</span><a href="论述-6-第6章-项目进度管理.html">‹ 第 6 章</a><span class="sep">·</span><span class="cur">第 7 章 项目成本管理</span><span class="sep">·</span><a href="论述-8-第8章-项目质量管理.html">第 8 章 ›</a><span class="sep">·</span><a href="论述-全部32题.html">全部 32 题</a><span class="sep">·</span><a href="名词解释-目录.html">名词解释</a><span class="sep">·</span><a href="填空题-目录.html">填空题</a></div></nav>
+</header>
+<main><details class="qa" data-id="7-1"><summary><span class="no">1</span><span class="qt">某项目BAC=100万元，PV=60万，EV=50万，AC=55万。请计算CV、SV、CPI、SPI，并判断项目当前的成本与进度绩效。若按当前效率继续，预测EAC是多少？</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>计算<ul><li>成本偏差CV=EV-AC=50-55=-5万元（负值表示超支）；</li><li>进度偏差SV=EV-PV=50-60=-10万元（负值表示落后）；</li><li>成本绩效指数CPI=EV/AC=50/55≈0.91（<1，成本效率低于基准）；</li><li>进度绩效指数SPI=EV/PV=50/60≈0.83（<1，进度慢于计划）。</li></ul></li><li>预测若未来继续保持当前成本效率，完工估算EAC=BAC/CPI=100/(50/55)=110万元。中间计算保留精度，项目预计超支10万元；同时SPI<1，说明按预算价值衡量的工作进度落后，需采取纠偏措施。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">CV=EV−AC=−5万（超支）；SV=EV−PV=−10万（落后）；CPI=50/55≈0.91、SPI=50/60≈0.83，均小于1，成本与进度绩效均低于基准；按当前效率EAC=BAC/CPI≈110万，预计超支10万，需纠偏。</span></div></div></details><details class="qa" data-id="7-2"><summary><span class="no">2</span><span class="qt">成本基准是如何形成的？请说明应急储备与管理储备的区别，并解释为何管理储备不包含在成本基准中。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>成本基准是经批准的、按时间分段的项目预算，形成过程为：先对所有活动进行成本估算，再汇总并加入应急储备（用于应对已识别风险，如技术难点），然后按进度计划分配到各时间段，形成S曲线。</li><li>管理储备则用于应对未知-未知风险（如突发政策变化），由管理层控制，不分配到具体活动。管理储备不包含在成本基准中，是因为挣值管理（EVM）仅以成本基准为绩效测量依据，若包含管理储备，将模糊实际绩效，不利于偏差分析。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">①成本基准：活动成本估算→汇总并加应急储备→按进度分段，形成S曲线；②应急储备应对已知风险、在基准内，管理储备应对未知风险、由管理层控制、不在基准内；③EVM以基准为测量依据，含管理储备会失真。</span></div></div></details><details class="qa" data-id="7-3"><summary><span class="no">3</span><span class="qt">“投资预防成本能显著降低总质量成本。”这一观点是否适用于IT项目？请结合质量成本（COQ）模型进行论证。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>完全适用。COQ分为一致成本（预防+评估）与不一致成本（内部+外部失败）。</li><li>IT项目中，花1万元做代码规范培训（预防），可避免后期10万元的返工（内部失败）和客户流失（外部失败）。</li><li>例如，某团队省略单元测试（减少评估成本），结果生产环境频出故障，修复成本远超前期投入。</li><li>明智的项目经理应主动增加一致成本，以大幅压缩更昂贵的不一致成本，实现总成本最优。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">适用。COQ＝一致成本（预防＋评估）＋不一致成本（内部＋外部故障）。IT中1万元代码规范培训可省10万元返工与客户流失；省掉单元测试导致生产故障，修复成本远超投入。应主动增加一致成本。</span></div></div></details><details class="qa" data-id="7-4"><summary><span class="no">4</span><span class="qt">在决定是否继续一个IT项目时，为什么不应以“已经投入很多资金”作为继续投资的理由？项目经理应重点比较哪些因素？</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>已经发生且无法收回的支出属于沉没成本，无论后续是否继续项目都不能改变，不应作为继续投资的理由。</li><li>项目经理应比较从当前时点起继续项目所需的未来成本、预期收益、风险，以及可行替代方案，同时判断项目是否仍符合组织目标。</li><li>若继续投入仍有合理价值，可以继续；若后续成本和风险已超过预期收益，应考虑调整或终止，不能为了证明过去的投入正确而追加无效投入。</li></ol><div class="sum"><span class="tag">概述版</span><span class="txt">已投入且不可收回的支出属沉没成本，不能作为继续投资理由。应比较：①从当前起的未来成本；②预期收益；③剩余风险；④可行替代方案；⑤是否仍符合组织目标。后续价值不足则应调整或终止。</span></div></div></details></main>
+<footer class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 40px">
+  答案默认收起：点题目展开。每题两个版本——参考答案（完整）与概述版（按点编号、可直接作答）。
+  「只看概述版」隐藏完整答案，Ctrl+E 一键全展开；展开状态会记住。
+</footer>
+<script>
+var KEY = 'spm-disc-ch7';
+var boxes = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+function save(){
+  var ids = boxes.filter(function(b){ return b.open; }).map(function(b){ return b.dataset.id; });
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch(e){}
+  update();
+}
+function update(){
+  var n = boxes.filter(function(b){ return b.open; }).length;
+  var el = document.getElementById('seen');
+  if (el) el.textContent = n;
+}
+boxes.forEach(function(b){ b.addEventListener('toggle', save); });
+document.getElementById('btnAll').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = true; }); save(); });
+document.getElementById('btnNone').addEventListener('click', function(){ boxes.forEach(function(b){ b.open = false; }); save(); });
+
+var briefBtn = document.getElementById('btnBrief');
+var BRIEF_KEY = KEY + '-brief';
+function applyBrief(on){
+  document.body.classList.toggle('brief', on);
+  briefBtn.textContent = on ? '显示完整答案' : '只看概述版';
+  try { localStorage.setItem(BRIEF_KEY, on ? '1' : '0'); } catch(e){}
+}
+briefBtn.addEventListener('click', function(){ applyBrief(!document.body.classList.contains('brief')); });
+
+(function restore(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){ var ids = JSON.parse(raw); boxes.forEach(function(b){ if (ids.indexOf(b.dataset.id) >= 0) b.open = true; }); }
+    if (localStorage.getItem(BRIEF_KEY) === '1') applyBrief(true);
+  } catch(e){}
+  update();
+})();
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'e' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); boxes.forEach(function(b){ b.open = true; }); save(); }
+});
+</script>
+</body>
+</html>
