@@ -174,7 +174,8 @@
     .hero{padding:18px}
   }
 
-  .sections{display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:16px; margin-top:4px}
+  .sections{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; margin-top:4px}
+  @media (max-width:820px){ .sections{grid-template-columns:1fr} }
   .sec{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px;
     text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:10px;
     border-top:4px solid var(--navy); transition:.18s; position:relative}
@@ -196,12 +197,12 @@
 <main>
   <div class="hero">
     <h1>软件项目管理 · 期末练习</h1>
-    <p>三部分：填空题（自动判分）、名词解释与论述题（答案收起，附可直接作答的精简版）。</p>
+    <p>四部分：填空题（自动判分）、名词解释、论述题、案例分析（一题一页）。主观题都附可直接作答的精简版。</p>
     <div class="kpi">
-      <div><b>126</b>题（61＋33＋32）</div>
+      <div><b>137</b>题（61＋33＋32＋11）</div>
       <div><b>8</b>章</div>
-      <div><b>3</b>个部分</div>
-      <div><b>70</b>分（10＋20＋40）</div>
+      <div><b>4</b>个部分</div>
+      <div><b>100</b>分（10＋20＋40＋30）</div>
     </div>
   </div>
 
@@ -243,6 +244,19 @@
       <p class="desc">答案默认收起。每题给完整参考答案 + 按点编号的「概述版」，可直接抄到卷面。</p>
       <div class="acc">5 题 / 试卷</div>
       <div class="go">进入论述题 →</div>
+    </a>
+
+    <a class="sec" href="案例分析.html">
+      <div class="kicker">第四部分</div>
+      <h2>案例分析</h2>
+      <div class="nums">
+        <div><b>11</b>题</div>
+        <div><b>30</b>分</div>
+        <div><b>3</b>题（试卷）</div>
+      </div>
+      <p class="desc">一题一页：案例背景 + 问题 + 参考答案，支持上一题 / 下一题。答案默认收起。</p>
+      <div class="acc">综合题也在这里</div>
+      <div class="go">进入案例分析 →</div>
     </a>
   </div>
 

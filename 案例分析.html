@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例分析 · 11 题</title>
+<style>
+  :root{--navy:#123a5e;--navy2:#1c5079;--accent:#b03a2e;--line:#d7e0ea;--bg:#f4f7fa;--ok:#1f7a4d}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75}
+  header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.5px}
+  .brand small{font-weight:400;opacity:.75;font-size:12px;margin-left:6px}
+  .counter{margin-left:auto;font-size:13px;opacity:.9;white-space:nowrap}
+  .counter b{color:#ffd86b;font-size:16px}
+  .bar button{font:inherit;font-size:13px;padding:6px 14px;border-radius:6px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;transition:.15s}
+  .bar button:hover:not(:disabled){background:rgba(255,255,255,.2)}
+  .bar button:disabled{opacity:.35;cursor:default}
+  .topnav{background:#0e2f4d;border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px;margin:0 auto;padding:6px 18px;display:flex;gap:4px;
+    flex-wrap:wrap;align-items:center;font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0;text-decoration:none;padding:2px 9px;border-radius:12px}
+  .topnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+  .topnav span.cur{background:#ffd86b;color:#3b2a00;font-weight:700}
+  .topnav .sep{opacity:.28;padding:0 2px}
+  main{max-width:900px;margin:0 auto;padding:20px 18px 40px}
+  .case{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+    box-shadow:0 2px 12px rgba(18,58,94,.05)}
+  .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;
+    padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .meta .no{background:var(--navy);color:#fff;font-size:12px;border-radius:5px;padding:2px 9px;font-weight:700}
+  .meta .ch{font-size:12px;color:#7b8b9c}
+  .meta h1{margin:0;font-size:19px;color:var(--navy);letter-spacing:.5px}
+  .bg p{margin:0 0 10px;text-indent:2em;text-align:justify}
+  .bg p:last-child{margin-bottom:0}
+  .qs{margin-top:16px;background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+  .qs h3{margin:0 0 8px;font-size:13px;color:var(--navy);letter-spacing:1px}
+  .qs ol{margin:0;padding-left:20px}
+  .qs li{margin:4px 0}
+  .qs li::marker{color:var(--accent);font-weight:700}
+  .ansbar{margin-top:16px;display:flex;gap:10px;align-items:center}
+  .ansbar button{font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:var(--navy2);
+    border:0;border-radius:7px;padding:8px 18px;cursor:pointer}
+  .ansbar button:hover{background:var(--navy)}
+  .ansbar .tip{font-size:12.5px;color:#8a9bab}
+  .ans{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+  .ans.hidden{display:none}
+  .ans h4{margin:16px 0 8px;font-size:14px;color:var(--navy)}
+  .ans h4:first-child{margin-top:0}
+  .ans p{margin:0 0 9px;text-align:justify}
+  .ans ol.anslist{margin:0 0 10px;padding-left:20px}
+  .ans ol.anslist li{margin:5px 0}
+  .ans ol.anslist li::marker{color:var(--accent);font-weight:700}
+  .pager{display:flex;align-items:center;gap:12px;margin-top:18px}
+  .pager button{font:inherit;font-size:14px;padding:9px 20px;border-radius:8px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700}
+  .pager button:hover:not(:disabled){border-color:#8fb0cd;box-shadow:0 2px 8px rgba(18,58,94,.08)}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .pager .grow{flex:1}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .dots i{width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;
+    font-size:11.5px;font-style:normal;cursor:pointer;background:#fff;border:1px solid var(--line);color:#7b8b9c}
+  .dots i.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .hint{margin:18px 0 0;font-size:12.5px;color:#7b8b9c}
+  @media print{
+    header,.topnav,.pager,.dots,.ansbar{display:none !important}
+    .ans.hidden{display:block !important}
+    .case{break-inside:avoid;border:1px solid #ccc;box-shadow:none}
+    body{background:#fff;font-size:11.5pt}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">案例分析<small>11 题 · 一题一页</small></div>
+    <div class="counter">第 <b id="pos">1 / 11</b> 题</div>
+    <button id="btnPrevTop" onclick="go(idx-1)">上一题</button>
+    <button id="btnNextTop" onclick="go(idx+1)">下一题</button>
+  </div>
+  <nav class="topnav"><div class="inner">
+    <a href="总目录.html">首页</a><span class="sep">·</span>
+    <a href="填空题-目录.html">填空题</a><span class="sep">·</span>
+    <a href="名词解释-目录.html">名词解释</a><span class="sep">·</span>
+    <a href="论述-目录.html">论述题</a><span class="sep">·</span>
+    <a href="收藏.html">收藏</a><span class="sep">·</span>
+    <span class="cur">案例分析</span>
+  </div></nav>
+</header>
+<main id="main"></main>
+<p class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 50px">
+  答案默认收起，点「显示参考答案」展开。← → 键可翻题，底部圆点可跳转；下次打开会停在上一题。
+</p>
+<script>
+var CASES = [{"no": 1, "title": "智慧政务APP", "ch": 1, "background": ["某市计划开发“智慧政务”APP，旨在整合社保查询、公积金办理、税务申报等功能，提升市民办事效率。项目初始预算为500万元，计划6个月内上线核心功能。", "在项目启动会上，市场部门突然提出希望增加“交通违章实时提醒及缴费”功能，该功能涉及与交警系统对接，预计将增加30%的预算并可能延长2个月工期。", "作为项目经理，你需要在启动阶段明确项目的核心目标，并平衡各方需求。"], "questions": ["请结合案例，分析该项目的主要干系人有哪些？项目经理应如何管理他们的期望？", "该项目面临的“范围、时间、成本”三重约束矛盾是什么？你会建议采用何种策略来处理新增功能的需求？"], "answer": [{"t": "p", "text": "本项目的主要干系人包括："}, {"t": "li", "text": "项目发起人（市政府，提供资金并拥有产品所有权）"}, {"t": "li", "text": "项目经理与项目团队（负责交付）"}, {"t": "li", "text": "最终用户（市民，使用APP但无决策权）"}, {"t": "li", "text": "内部用户（如交通管理局，需对接系统）"}, {"t": "li", "text": "供应商（技术提供商）、"}, {"t": "li", "text": "潜在反对者（如担忧数据隐私的公众或流程被改变的窗口工作人员）。针对期望管理，项目经理应在启动阶段即建立干系人参与计划："}, {"t": "li", "text": "首先，通过一对一访谈明确市场部门新增功能的真实动因；"}, {"t": "li", "text": "其次，在项目章程框架下重申初始目标——6个月内上线核心政务功能，强调范围、时间、成本的三重约束平衡；"}, {"t": "li", "text": "再次，引导所有变更请求进入正式变更控制流程，由变更控制委员会（CCB）评估其对预算（+30%）、工期（+2个月）及战略优先级的影响；"}, {"t": "li", "text": "最后，若变更被批准，则更新基准并重新沟通；若被拒绝，可提议将该功能纳入二期开发，既尊重需求又维护项目可控性。这种结构化方法既能防止范围蔓延，又能维护干系人关系，确保项目聚焦核心价值交付。"}]}, {"no": 2, "title": "移动银行App", "ch": 2, "background": ["某银行计划开发新一代移动银行App，由总部IT部门牵头。项目团队成员来自各地分行，平时在本地办公，仅通过线上会议协作。技术架构采用微服务，需与风控、支付、客服等多个内部系统对接。", "然而，部分分行员工反映：“新系统操作复杂，不如旧版方便”，并担心岗位被自动化取代。同时，总部要求6个月内上线，但未明确各系统的接口标准和数据权限。", "项目经理发现，项目推进受阻主要源于组织文化差异、沟通效率低和技术整合困难。"], "questions": ["请运用“系统三球模型”分析该项目当前面临的主要挑战分别属于哪三个维度？", "针对组织结构和沟通问题，你建议采用何种组织形式？并说明理由。"], "answer": [{"t": "p", "text": "运用系统三球模型分析，该项目面临的挑战可归为三个维度："}, {"t": "li", "text": "在技术球方面，缺乏统一的系统接口标准和数据权限规范，导致微服务集成困难；"}, {"t": "li", "text": "在组织球方面，跨地域团队依赖线上协作，沟通效率低，且员工因担心岗位被自动化取代而产生变革抵触情绪；"}, {"t": "li", "text": "在业务球方面，总部要求6个月内上线，但接口标准和数据权限等关键条件尚未明确，业务交付期限与实施条件存在冲突。项目经理需协调上线目标与实际可行性，避免仅追求上线日期而影响业务使用效果。为破解此局，建议采用强矩阵型组织结构。理由如下："}, {"t": "li", "text": "保留各分行职能部门的专业深度（如风控、支付），确保业务规则准确嵌入系统；"}, {"t": "li", "text": "赋予项目经理较高权限，可跨部门调配资源、制定统一技术规范，并主导变革管理活动。"}, {"t": "li", "text": "设立专职沟通协调员，定期组织线上线下融合会议，弥合地域与文化隔阂。通过结构优化，实现技术可行性、组织接受度与业务价值的三重对齐，从根本上提升项目成功率。"}]}, {"no": 3, "title": "智能推荐引擎", "ch": 3, "background": ["一家电商公司启动“智能推荐引擎”项目，初期采用传统瀑布模型，花2个月完成详细需求文档和系统设计。但在开发阶段，市场部反馈竞品已上线类似功能，用户期望更高，要求增加“实时行为追踪”和“多端个性化推荐”。", "团队陷入两难：若坚持原计划，产品上线即落后；若频繁修改，前期设计大量作废，进度严重延误。项目经理考虑转向敏捷方法，但团队缺乏Scrum经验，且管理层担心失控。"], "questions": ["该案例反映了预测型生命周期在应对需求变化时的哪些局限性？", "如果转为敏捷方法，五大过程组应如何在每个Sprint中体现？请简要说明。"], "answer": [{"t": "h", "text": "该案例凸显了预测型生命周期在动态市场环境中的根本局限"}, {"t": "li", "text": "其一，需求锁定过早，在项目初期即固化全部范围，无法响应外部变化；"}, {"t": "li", "text": "其二，反馈周期过长，直到开发后期才暴露与市场脱节问题，纠错成本极高；"}, {"t": "li", "text": "其三，风险集中于后期，前期大量投入可能因方向错误而浪费。这正是传统瀑布模型在IT创新项目中频频失效的核心原因。"}, {"t": "h", "text": "若转向敏捷方法，五大过程组将以迭代方式嵌套于每个Sprint中"}, {"t": "li", "text": "在每个Sprint开始时，通过迭代规划活动明确该迭代的目标；"}, {"t": "li", "text": "规划阶段细化待办事项并估算工作量；执行阶段开发与测试功能；"}, {"t": "li", "text": "监控通过每日站会跟踪进度、识别障碍；"}, {"t": "li", "text": "收尾则通过Sprint评审获取用户反馈，并通过回顾会持续改进流程。这种“小步快跑、持续交付”的模式，使团队能在2–4周内验证假设、调整方向，大幅降低市场错配风险。尽管初期需投入Scrum培训，但从长期看，敏捷能显著提升项目适应性与客户满意度。"}]}, {"no": 4, "title": "电子病历升级", "ch": 4, "background": ["某医院启动“电子病历升级项目”，预算800万元，工期10个月。项目章程已批准，明确目标为“实现全院无纸化病历管理”。但在执行3个月后，院长提出新增“AI辅助诊断”模块，声称“这是未来趋势”。", "该模块需额外采购GPU服务器（+150万）、引入外部算法团队（+3个月），且不在原项目范围内。部分科室主任支持，但财务处反对超支。", "项目经理尚未收到正式变更请求，但开发团队已被要求“先做原型看看”。"], "questions": ["该项目当前存在哪些整合管理风险？", "作为项目经理，你应如何依据项目整合管理原则处理这一情况？"], "answer": [{"t": "h", "text": "当前项目存在严重的整合管理风险"}, {"t": "li", "text": "首先，范围失控——院长口头指令导致团队提前开发原型，违反变更控制原则；"}, {"t": "li", "text": "其次，基准失效——未经评估即增加150万预算和3个月工期，破坏成本与进度基准；"}, {"t": "li", "text": "再次，干系人冲突激化——高层推动vs财务抵制，暴露战略对齐缺失；"}, {"t": "li", "text": "最后，资源错配——核心团队精力分散，可能延误原定目标。这些风险若不遏制，将引发连锁反应，甚至导致项目失败。"}, {"t": "h", "text": "作为项目经理，应立即依据项目整合管理原则采取行动"}, {"t": "li", "text": "援引项目章程重申初始目标（“全院无纸化病历”），强调任何偏离均需正式流程；"}, {"t": "li", "text": "要求院长提交书面变更请求，启动实施整体变更控制流程；"}, {"t": "li", "text": "组织跨职能团队评估新增模块对范围、成本、进度、质量的综合影响；"}, {"t": "li", "text": "将分析报告提交变更控制委员会（CCB）集体决策；"}, {"t": "li", "text": "无论结果如何，确保变更经批准后再执行，并同步更新项目管理计划。此举不仅维护项目纪律，更彰显项目经理在平衡创新与可控之间的专业担当。"}]}, {"no": 5, "title": "智能调度系统", "ch": 5, "background": ["某物流公司开发“智能调度系统”，旨在优化车辆路径与司机排班。项目团队根据客户初步描述制作了WBS，并开始编码。但在UAT测试阶段，客户抱怨：“系统不能处理临时加单、司机请假等突发情况”，要求增加动态调整功能。", "团队回应：“这些需求从未提及！”经查，原始需求文档仅写“实现高效调度”，未定义具体场景。双方陷入争执，项目延期，客户威胁拒付尾款。"], "questions": ["该案例暴露出范围管理中的哪些关键失误？", "为避免此类问题，应在规划阶段采取哪些具体措施？"], "answer": [{"t": "h", "text": "该案例暴露出范围管理的系统性失效"}, {"t": "li", "text": "其一，需求收集流于表面，仅依赖“高效调度”等模糊表述，未通过场景化访谈或原型法挖掘真实用户痛点；"}, {"t": "li", "text": "其二，范围定义不完整，未在范围说明书中明确包含项与排除项（如是否支持临时加单）；"}, {"t": "li", "text": "其三，缺乏需求跟踪机制，无法验证开发成果是否覆盖原始需求；"}, {"t": "li", "text": "其四，验收标准缺失，“高效”无法量化，导致UAT阶段争议不断。这些疏漏共同导致范围蔓延与客户不满。"}, {"t": "h", "text": "为杜绝此类问题，应在规划阶段实施结构化范围管理"}, {"t": "li", "text": "首先，采用联合应用设计（JAD）工作坊，邀请司机、调度员、客服共同梳理典型与异常场景；"}, {"t": "li", "text": "其次，编写详细需求规格说明书，明确功能边界（如“支持司机请假自动重排班”）及排除项（如“不处理跨省路线”）；"}, {"t": "li", "text": "再次，构建需求跟踪矩阵，将每条需求链接至WBS工作包、测试用例与验收标准；"}, {"t": "li", "text": "最后，在范围基准中定义可测量的成功指标（如“95%调度任务无需人工干预”）。通过这一闭环机制，确保范围清晰、可验、受控。"}]}, {"no": 6, "title": "在线考试平台", "ch": 6, "background": ["某教育科技公司开发在线考试平台，关键路径为：需求分析（10天）→系统设计（15天）→核心模块开发（30天）→安全测试（10天）→上线（5天），总工期70天。", "在核心模块开发进行到第20天时，安全团队通知：“本项目新增安全要求，必须增加人脸识别+双摄像头监考功能”，预计需额外12天开发和5天测试。", "假设新增开发与测试全部顺序插入原关键路径，暂不考虑活动重叠。项目经理被告知必须按原定日期上线，否则将失去重要客户。"], "questions": ["请计算当前关键路径长度，并分析新增任务对项目的影响。", "若不允许延期，你建议采用哪种进度压缩技术？并说明实施步骤及潜在风险。"], "answer": [{"t": "p", "text": "计算并分析"}, {"t": "li", "text": "原关键路径总工期为70天（10+15+30+10+5）。"}, {"t": "li", "text": "按题设假设，新增开发12天和测试5天全部串行插入原关键路径，新工期为70+12+5=87天，比原计划延长17天。若不采取措施，将无法同时满足原定上线日期和新增安全验收要求。"}, {"t": "h", "text": "可优先评估赶工方案，但须先确认关键活动能否通过增加资源有效缩短，并估算所需成本"}, {"t": "li", "text": "首先，分析新增开发和测试活动的可压缩空间，对能够有效并行分工的任务增加合适人员，避免盲目加人；"}, {"t": "li", "text": "其次，必要时增加测试环境或优化工作安排，并评估能否累计压缩17天；"}, {"t": "li", "text": "再次，评估加班、协作和质量风险，保持必要的安全测试与验收。增加资源可能提高成本，也可能因沟通开销或疲劳降低效率，不能保证一定追回17天。若依赖关系允许，可补充评估部分活动重叠的快速跟进或组合方案，并分析返工风险。若压缩不足，应向客户和发起人说明约束，协商经批准的范围或日期调整。"}]}, {"no": 7, "title": "智慧城市项目（EVM）", "ch": 7, "background": ["某政府智慧城市项目BAC（完工预算）为2000万元。截至第6个月，PV（计划值）=1200万元，EV（挣值）=900万元，AC（实际成本）=1000万元。", "项目团队报告：“因供应商涨价和需求微调，成本略有超支，但仍在可控范围。”然而，财务部门质疑项目绩效，并要求预测最终成本。", "项目经理需向领导汇报真实状况。"], "questions": ["请计算CV、SV、CPI、SPI，并判断项目当前的成本与进度状态。", "若未来工作将按当前效率继续，请预测EAC，并说明是否需要采取纠偏措施。"], "answer": [{"t": "h", "text": "根据挣值数据"}, {"t": "li", "text": "CV=EV-AC=900-1000=-100万元（成本超支）；"}, {"t": "li", "text": "SV=EV-PV=900-1200=-300万元（进度严重滞后）；"}, {"t": "li", "text": "CPI=EV/AC="}, {"t": "p", "text": "0.9（每花1元仅完成"}, {"t": "p", "text": "0.9元价值）；"}, {"t": "li", "text": "SPI=EV/PV="}, {"t": "p", "text": "0.75（按预算价值衡量，已完成工作相当于同期计划工作的75%）。这表明项目成本效率低下且进度大幅落后，绝非“略有超支”。"}, {"t": "p", "text": "若按当前绩效继续，EAC=BAC/CPI=2000/"}, {"t": "p", "text": "0.9≈2222万元，预计将超支222万元。更严峻的是，SPI远低于1，说明即使追加预算，也可能无法按时完工。因此，必须立即启动纠偏措施："}, {"t": "li", "text": "按变更管理权限评估纠偏方案，审查高成本或低效率活动；若需调整范围或基准，应提交相应审批。"}, {"t": "li", "text": "重新谈判供应商合同，锁定后续价格；"}, {"t": "li", "text": "优化资源分配，将高绩效团队集中于关键路径；"}, {"t": "li", "text": "若战略允许，申请延长工期以降低赶工成本。"}, {"t": "li", "text": "若有依据认为进度低效也会持续影响剩余成本，可另用EAC=AC+(BAC-EV)/(CPI×SPI)作情景预测；该公式假设不同，不能无条件视为更准确。应结合原因分析选择预测方法。"}]}, {"no": 8, "title": "金融APP质量事故", "ch": 8, "background": ["某金融APP在上线后一周内收到大量用户投诉：“转账偶尔失败”“余额显示延迟”。测试报告显示，UAT阶段通过率98%，但生产环境并发量远高于测试环境。", "开发团队称：“我们按需求做了单元测试和集成测试。”质量经理发现，测试用例未覆盖高并发场景，且上线前未进行压力测试。管理层要求立即整改，并建立长效质量保障机制。"], "questions": ["该质量问题主要源于“控制质量”还是“管理质量”的缺失？为什么？", "为防止类似问题，应在项目中引入哪些质量管理实践？"], "answer": [{"t": "p", "text": "本题重点是管理质量方面的过程保证不足：测试方案未覆盖真实高并发场景，相关审查未及时发现这一缺口。同时，质量指标及测试策略的制定涉及规划质量管理，未实施压力测试也反映控制质量不足。因此不能把问题完全归于某一个过程，应完善质量策划、过程保证和实际测试。"}, {"t": "h", "text": "为构建长效质量保障机制，应实施以下实践"}, {"t": "li", "text": "首先，在规划阶段明确定义质量标准，如“系统需支持1万并发用户，响应时间<2秒”；"}, {"t": "li", "text": "其次，开展质量审计，检查测试计划是否覆盖关键风险场景（如网络中断、高负载）；"}, {"t": "li", "text": "再次，引入因果图（鱼骨图）整理转账失败的可能原因，再通过日志、监控和测试验证根因；"}, {"t": "li", "text": "最后，将适当的压力测试纳入上线验收，并建立生产环境监控告警机制。通过将质量关口前移，从“事后检验”转向“事前预防”，才能真正实现高质量交付，赢得用户信任。"}]}, {"no": 9, "title": "政务云平台（综合1）", "ch": null, "background": ["某省启动“政务云平台”项目，预算3000万元，工期12个月，目标是将50个单位业务系统迁移上云。项目采用预测型方法，初期完成详细WBS和甘特图。", "但在第6个月，审计部门要求所有系统必须通过等保三级认证（原计划未包含），安全团队评估需增加60天安全加固和第三方测评。同时，多个单位临时提出“希望保留本地备份”“需定制数据接口”，若不满足将拒绝迁移。", "项目经理发现：①原进度已无浮动时间；②安全模块需外部专家，日薪高昂；③团队因频繁变更士气低落；④高层要求“必须年底前上线，否则影响考核”。"], "questions": ["请识别本案例涉及的至少四个项目管理知识领域的问题，并简要说明每个领域的具体风险。", "作为项目经理，你应如何系统性应对？请从变更控制、资源协调、干系人沟通三方面提出对策。"], "answer": [{"t": "h", "text": "每个领域的具体风险"}, {"t": "li", "text": "整合管理：未经评估的变更破坏基准，导致范围蔓延。例如，新增的安全要求以及单位的需求变化可能会超出最初的项目范围，从而影响项目的整体协调性。"}, {"t": "li", "text": "范围管理：新增安全功能与定制接口未纳入WBS，验收标准模糊。这可能导致项目范围的扩展或收缩缺乏清晰定义，进而影响项目的最终交付质量。"}, {"t": "li", "text": "进度管理：关键路径被压缩，60天新增任务导致严重延期风险。原本紧张的进度安排加上新的需求会使得原本已经紧凑的时间表更加难以维持。"}, {"t": "li", "text": "成本管理：外部安全专家费用高昂，可能超支。聘请外部专家进行安全加固不仅增加了直接成本，还可能因为延迟而导致间接成本上升。"}, {"t": "li", "text": "干系人管理：单位抵制、高层施压，期望冲突激化。不同的利益相关方有不同的期望，如果处理不当，会导致项目内部的矛盾加剧。"}, {"t": "h", "text": "作为项目经理，应对方法如下"}, {"t": "li", "text": "变更控制：首先，需要对所有的变更请求进行正式的书面提交，并通过CCB（变更控制委员会）进行评估。对于新增的安全需求，应该优先考虑其合规性和必要性，评估其对项目其他方面的潜在影响，包括但不限于进度、成本、质量等方面的影响。"}, {"t": "li", "text": "资源协调：在资源分配上，优先保障关键路径上的活动得到足够的资源支持。对于高成本的外部安全专家，可以考虑短期合同或按成果付费的方式降低风险。同时，合理调配现有团队成员，集中力量解决当前最紧迫的问题。"}, {"t": "li", "text": "干系人沟通：建立定期的干系人会议机制，及时向所有相关方通报项目的最新进展和面临的挑战。特别是对于那些提出额外需求的单位，要明确告知其需求变更可能带来的后果，并寻求共识。同时，也要积极争取高层的支持，以便在必要时能够获得更多的灵活性。"}]}, {"no": 10, "title": "AI肺结节诊断（综合2）", "ch": null, "background": ["一家科技公司与三甲医院合作开发“AI肺结节辅助诊断系统”。项目采用敏捷方法，每2周一个Sprint。初期进展顺利，但进入第4个月后问题频发：①医生反馈AI标注结果与临床经验不符，准确率仅70%（目标≥95%）；②测试团队发现模型在不同CT设备上表现差异大；③医院伦理委员会质疑训练数据来源合法性；④公司销售部为抢市场，承诺客户“3个月后可商用”，倒逼团队加速。", "开发团队疲于应付，每日站会变成抱怨会，两个核心算法工程师提出离职。"], "questions": ["从质量管理与风险管理角度，分析该项目当前存在的主要问题根源。", "为挽救项目，你建议采取哪些跨领域管理措施？请结合质量、风险、资源与沟通管理说明。"], "answer": [{"t": "p", "text": "项目当前存在的主要问题根源。"}, {"t": "li", "text": "质量管理不足：题干已给出准确率目标≥95%，但实际仅达到70%，且不同CT设备上表现差异大，说明目标达成验证和多设备适用性保障不足。"}, {"t": "li", "text": "风险管理不足：数据来源合法性受到质疑、模型表现不稳定，说明相关风险应对不足，需要核查数据使用要求并完善验证和应急措施。销售部门过度承诺也加大了进度压力，影响质量验证。"}, {"t": "h", "text": "为挽救项目，采取管理措施"}, {"t": "li", "text": "质量管理：暂停新功能开发，专注于提高现有系统的准确性。重新定义验收标准，确保它们既符合医学专业的要求也满足技术实现的可能性。引入来自不同医院的数据集进行交叉验证，以提高模型的泛化能力和稳定性。"}, {"t": "li", "text": "风险管理：成立专门的风险管理小组，负责审查和解决数据合规性问题。制定应急计划，针对可能出现的各种风险提前准备解决方案。"}, {"t": "li", "text": "资源与沟通管理：加强团队建设，改善工作氛围，减少员工流失。与销售部门及客户保持透明沟通，调整预期，强调产品达到质量标准的重要性。对数据来源和使用权限先开展核查，再向医院伦理委员会提交相应证据和整改措施，不能预先认定数据使用合法。"}]}, {"no": 11, "title": "智能制造ERP-MES（综合3）", "ch": null, "background": ["某大型装备制造集团启动“智能制造升级”项目，核心目标是将老旧的ERP系统（SAPECC）与新部署的MES（制造执行系统）深度集成，实现从订单到生产的全流程数据贯通。", "项目预算2500万元，计划18个月完成，采用混合方法（高层路线图用预测型，模块开发用敏捷）。然而，项目执行6个月后陷入困境：(1)技术层面：ERP与MES接口协议不兼容，需定制中间件，开发量远超预期；(2)业务层面：生产部门抱怨新流程打乱原有排产习惯，要求保留手工报表；(3)数据层面：历史BOM（物料清单）数据质量差，30%字段缺失或错误，清洗工作量巨大；(4)组织层面：IT部门与生产部门互相指责，IT认为业务需求不清，业务认为IT不懂制造；(5)外部压力：集团CEO在年度战略会上宣布“明年Q2必须上线”，否则影响IPO筹备。", "项目经理发现：原WBS未包含数据治理和变革管理活动；关键路径已延误45天；团队加班频繁但效率下降；部分供应商因付款延迟威胁暂停服务。"], "questions": ["请从项目管理知识体系角度，系统分析本项目失败的深层原因（至少涉及5个知识领域）。", "若你是新任项目经理，为力挽狂澜，你会优先采取哪三项跨领域整合措施？请说明理由及具体执行步骤。"], "answer": [{"t": "p", "text": "深层原因分析"}, {"t": "li", "text": "整合管理不足：技术集成、数据治理和组织变革未得到有效统筹；WBS遗漏相关工作，部门相互指责，反映整体计划与协同执行存在缺口。"}, {"t": "li", "text": "范围管理缺失：题干明确原WBS未包含数据治理和变革管理活动，造成必要工作的遗漏，影响估算和交付。"}, {"t": "li", "text": "干系人参与不足：生产部门抵触新流程，IT与业务相互指责，说明需求协商、流程变革参与及期望协调不足；不能据此断定从未识别相关干系人。"}, {"t": "li", "text": "风险应对不足：接口不兼容、历史数据质量差和变革阻力已影响实施，应重新评估风险并完善应对措施；题干未说明是否设置应急储备，不能直接断言没有。"}, {"t": "li", "text": "质量管理不足：历史BOM有30%字段缺失或错误，数据质量问题严重，需要明确清洗与验收要求，不能只关注接口开发。"}, {"t": "li", "text": "资源与沟通问题：跨部门相互指责、团队频繁加班但效率下降，表明协作和资源安排有待改进；供应商因付款延迟威胁暂停服务，也增加了资源供应风险。"}, {"t": "p", "text": "三项优先整合措施"}, {"t": "li", "text": "措施一：启动“紧急变更控制+范围重基线”1理由：当前范围严重偏离现实，必须合法化新增工作。2步骤：①召集CCB（含CEO、CIO、生产总监）；②提交变更请求，将数据治理、中间件开发、变革管理纳入范围；③重新估算成本与工期，申请追加预算或调整IPO时间表。"}, {"t": "li", "text": "措施二：设立“联合变革办公室”1理由：打破IT与业务壁垒，将对抗转为协作。2步骤：①由IT架构师+生产调度主管共同领导；②组织车间现场工作坊，让一线员工参与流程设计；③制定“新旧流程并行期”过渡方案，降低变革冲击。"}, {"t": "li", "text": "措施三：实施“关键路径抢救计划”1理由：45天延误威胁项目存续，需聚焦瓶颈。2步骤：①重新核实关键路径及活动依赖关系，识别进度瓶颈；②对具备可压缩条件的关键活动评估赶工方案；③经批准调整非核心工作的优先级，并评估能否追回延误，避免牺牲必要质量和安全要求。"}]}];
+var idx = 0;
+var shown = {};
+
+try { var saved = parseInt(localStorage.getItem('spm-case-idx'), 10); if (saved >= 0 && saved < CASES.length) idx = saved; } catch(e){}
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function answerHtml(blocks){
+  var out = '', buf = [];
+  function flush(){
+    if (buf.length){ out += '<ol class="anslist">' + buf.join('') + '</ol>'; buf = []; }
+  }
+  blocks.forEach(function(b){
+    if (b.t === 'li'){ buf.push('<li>' + esc(b.text) + '</li>'); return; }
+    flush();
+    if (b.t === 'h') out += '<h4>' + esc(b.text) + '</h4>';
+    else out += '<p>' + esc(b.text) + '</p>';
+  });
+  flush();
+  return out;
+}
+
+function render(){
+  var c = CASES[idx];
+  var chLine = c.ch ? ('第 ' + c.ch + ' 章') : '综合';
+  var html = '<div class="case">' +
+    '<div class="meta"><span class="no">第 ' + (idx + 1) + ' 题</span>' +
+    '<span class="ch">' + chLine + '</span><h1>' + esc(c.title) + '</h1></div>' +
+    '<div class="bg">' + c.background.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+    '<div class="qs"><h3>问题</h3><ol>' + c.questions.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ol></div>' +
+    '<div class="ansbar"><button id="btnAns">' + (shown[c.no] ? '隐藏参考答案' : '显示参考答案') + '</button>' +
+    '<span class="tip">先自己组织答案，再对照</span></div>' +
+    '<div class="ans' + (shown[c.no] ? '' : ' hidden') + '" id="ans">' + answerHtml(c.answer) + '</div>' +
+    '</div>';
+
+  html += '<div class="pager">' +
+    '<button id="btnPrev"' + (idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+    '<span class="grow"></span>' +
+    '<span class="counter" style="color:#7b8b9c;margin:0">' + (idx + 1) + ' / ' + CASES.length + '</span>' +
+    '<span class="grow"></span>' +
+    '<button id="btnNext"' + (idx === CASES.length - 1 ? ' disabled' : '') + '>下一题 →</button>' +
+    '</div>';
+
+  html += '<div class="dots">' + CASES.map(function(x, i){
+    return '<i class="' + (i === idx ? 'on' : '') + '" data-go="' + i + '">' + (i + 1) + '</i>';
+  }).join('') + '</div>';
+
+  document.getElementById('main').innerHTML = html;
+  document.getElementById('pos').textContent = (idx + 1) + ' / ' + CASES.length;
+  var tp = document.getElementById('btnPrevTop'), tn = document.getElementById('btnNextTop');
+  if (tp) tp.disabled = (idx === 0);
+  if (tn) tn.disabled = (idx === CASES.length - 1);
+
+  document.getElementById('btnAns').addEventListener('click', function(){
+    shown[c.no] = !shown[c.no];
+    this.textContent = shown[c.no] ? '隐藏参考答案' : '显示参考答案';
+    document.getElementById('ans').classList.toggle('hidden', !shown[c.no]);
+  });
+  var prev = document.getElementById('btnPrev'), next = document.getElementById('btnNext');
+  if (prev) prev.addEventListener('click', function(){ go(idx - 1); });
+  if (next) next.addEventListener('click', function(){ go(idx + 1); });
+  Array.prototype.forEach.call(document.querySelectorAll('.dots i'), function(d){
+    d.addEventListener('click', function(){ go(parseInt(d.getAttribute('data-go'), 10)); });
+  });
+}
+
+function go(i){
+  if (i < 0 || i >= CASES.length) return;
+  idx = i;
+  try { localStorage.setItem('spm-case-idx', String(idx)); } catch(e){}
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowLeft') go(idx - 1);
+  if (e.key === 'ArrowRight') go(idx + 1);
+});
+
+render();
+</script>
+<script src="fav.js"></script>
+</body>
+</html>
