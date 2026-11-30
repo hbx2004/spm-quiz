@@ -135,6 +135,9 @@
   .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
   .hero .kpi div{font-size:12px; opacity:.85}
   .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
   .card{
     background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
@@ -175,6 +178,7 @@
 <body>
 <main>
   <div class="hero">
+    <div class="crumb"><a href="总目录.html">← 总目录</a></div>
     <h1>软件项目管理 · 填空题自测</h1>
     <p>按章节练习，或直接做整套。提交后立即判分、逐空给出正确答案。</p>
     <div class="kpi">
@@ -265,6 +269,7 @@
   <p class="hint">
     建议节奏：先按章过关（每章 ≥ 80% 再进入下一章），最后用「整套自测」或「随机打乱」限时做一遍，检验跨章记忆。
   </p>
+  <p class="hint">主观题：<a href="名词解释-目录.html">名词解释 33 题</a>（答案默认收起，点题目展开）</p>
   <p class="hint"><button id="btnClearAll" class="linkbtn">清空全部练习记录</button></p>
 </main>
 <script>

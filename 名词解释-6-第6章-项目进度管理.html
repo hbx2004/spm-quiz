@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章 项目进度管理 · 名词解释（4 题）</title>
+<style>
+  :root{ --navy:#123a5e; --navy2:#1c5079; --accent:#b03a2e; --line:#d7e0ea; --bg:#f4f7fa; --ok:#1f7a4d; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:#1e2329; font-size:15px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+    box-shadow:0 2px 10px rgba(18,58,94,.25)}
+  .bar{max-width:900px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{font-weight:700; font-size:16px; letter-spacing:.5px; white-space:nowrap}
+  .brand small{font-weight:400; opacity:.75; font-size:12px; margin-left:6px}
+  .prog{margin-left:auto; font-size:13px; opacity:.9; white-space:nowrap}
+  .prog b{font-size:15px; color:#ffd86b}
+  .bar button{font:inherit; font-size:13px; padding:6px 14px; border-radius:6px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.08); color:#fff; transition:.15s}
+  .bar button:hover{background:rgba(255,255,255,.2)}
+  .bar button.primary{background:#ffd86b; border-color:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav{background:#0e2f4d; border-top:1px solid rgba(255,255,255,.1)}
+  .topnav .inner{max-width:900px; margin:0 auto; padding:6px 18px; display:flex; gap:4px;
+    flex-wrap:wrap; align-items:center; font-size:13px}
+  .topnav a,.topnav span.cur{color:#cfe0f0; text-decoration:none; padding:2px 9px; border-radius:12px; white-space:nowrap}
+  .topnav a:hover{background:rgba(255,255,255,.14); color:#fff}
+  .topnav span.cur{background:#ffd86b; color:#3b2a00; font-weight:700}
+  .topnav .sep{opacity:.28; padding:0 2px}
+
+  main{max-width:900px; margin:0 auto; padding:22px 18px 70px}
+
+  .qa{background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 10px;
+    overflow:hidden; transition:border-color .15s, box-shadow .15s}
+  .qa:hover{border-color:#b9c9d9; box-shadow:0 2px 10px rgba(18,58,94,.06)}
+  .qa[open]{border-color:#9db2c7; box-shadow:0 4px 16px rgba(18,58,94,.08)}
+  .qa summary{
+    list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:10px;
+    padding:13px 15px; outline:none;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::marker{display:none}
+  .qa .no{flex:0 0 30px; height:24px; line-height:24px; text-align:center; border-radius:5px;
+    background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; margin-top:2px}
+  .qa .qt{flex:1 1 auto; font-weight:600; color:#1e2329}
+  .qa .chev{flex:0 0 auto; color:#8aa0b6; font-size:12px; padding-top:3px; transition:transform .2s}
+  .qa[open] .chev{transform:rotate(180deg); color:var(--navy)}
+  .qa summary:hover .qt{color:var(--navy)}
+  .qa .abody{
+    border-top:1px dashed var(--line); margin:0 15px; padding:12px 0 14px;
+    animation:reveal .18s ease-out;
+  }
+  @keyframes reveal{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
+  .qa .abody ol{margin:0; padding-left:20px}
+  .qa .abody li{margin:0 0 6px}
+  .qa .abody li:last-child{margin-bottom:0}
+  .qa .abody li::marker{color:var(--accent); font-weight:700}
+  .qa .abody .lead{font-size:12px; color:#8a9bab; margin:-2px 0 8px}
+  .qa .abody .ai{margin-top:11px; padding:9px 12px; background:#f2f9f1;
+    border:1px solid #cfe6cd; border-left:3px solid #4a9d5f; border-radius:6px;
+    display:flex; gap:8px; align-items:flex-start}
+  .qa .abody .ai .tag{flex:0 0 auto; font-size:11px; line-height:18px; color:#2f7a45;
+    background:#e2f2e4; border-radius:10px; padding:0 9px; font-weight:700; margin-top:1px}
+  .qa .abody .ai .txt{flex:1 1 auto; font-size:14px; color:#1f4430; line-height:1.66}
+  body.brief .qa .abody .lead, body.brief .qa .abody ol{display:none}
+  body.brief .qa .abody{padding-top:10px; border-top:0}
+  body.brief .qa .abody .ai{margin-top:0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+    display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; transition:.15s}
+  .card:hover{border-color:#8fb0cd; box-shadow:0 4px 14px rgba(18,58,94,.1); transform:translateY(-1px)}
+  .card .ch-tag{font-size:11.5px; color:#7b8b9c; letter-spacing:1px}
+  .card h3{margin:0; font-size:15.5px; color:var(--navy)}
+  .card .meta{font-size:12.5px; color:#68788a; display:flex; gap:12px}
+  .card .go{margin-top:2px; font-size:12.5px; color:var(--accent); font-weight:700}
+  .card.wide{grid-column:1/-1; border-left:4px solid var(--accent); background:#fffdfa}
+  .hero{background:linear-gradient(135deg,#123a5e,#1c5079); color:#fff; border-radius:12px; padding:24px 26px; margin-bottom:22px}
+  .hero h1{margin:0 0 6px; font-size:22px; letter-spacing:.5px}
+  .hero p{margin:0; font-size:13.5px; opacity:.85}
+  .hero .kpi{display:flex; gap:22px; margin-top:14px; flex-wrap:wrap}
+  .hero .kpi div{font-size:12px; opacity:.85}
+  .hero .kpi b{display:block; font-size:20px; color:#ffd86b}
+  .crumb{font-size:13px; margin-bottom:12px}
+  .crumb a{color:#5b6a78; text-decoration:none}
+  .crumb a:hover{color:var(--accent)}
+  .hint{margin:18px 0 0; font-size:12.5px; color:#7b8b9c; line-height:1.8}
+
+  @media print{
+    header,.topnav{display:none !important}
+    body{background:#fff; font-size:12pt}
+    .qa{break-inside:avoid; border:1px solid #ccc}
+    .qa .abody{display:block}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .prog{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">第 6 章 项目进度管理<small>4 题 · 答案收起</small></div>
+    <div class="prog">已展开 <b id="seen">0</b> / <span>4</span></div>
+    <button id="btnAll" class="primary">全部展开</button>
+    <button id="btnNone">全部收起</button>
+    <button id="btnBrief">只看精简答案</button>
+  </div>
+  <nav class="topnav"><div class="inner"><a href="总目录.html">首页</a><span class="sep">·</span><a href="名词解释-目录.html">目录</a><span class="sep">·</span><a href="名词解释-5-第5章-项目范围管理.html">‹ 第 5 章</a><span class="sep">·</span><span class="cur">第 6 章 项目进度管理</span><span class="sep">·</span><a href="名词解释-7-第7章-项目成本管理.html">第 7 章 ›</a><span class="sep">·</span><a href="名词解释-全部33题.html">全部 33 题</a><span class="sep">·</span><a href="填空题-目录.html">填空题自测</a></div></nav>
+</header>
+<main>
+<details class="qa" data-id="6-1"><summary><span class="no">1</span><span class="qt">什么是关键路径？为什么它决定了项目的最短工期？</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>关键路径是项目网络图中总工期最长的路径，其上活动的总浮动时间为零。</li><li>任何关键路径上的活动延误都会直接导致项目总工期延长，因此它决定了项目可能的最短完成时间。</li></ol><div class="ai"><span class="tag">精简作答</span><span class="txt">关键路径是总工期最长、总浮动为零的路径；其上任一活动延误都会延长总工期，故它决定项目最短工期。</span></div></div></details><details class="qa" data-id="6-2"><summary><span class="no">2</span><span class="qt">什么是总浮动时间？如何计算？</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>总浮动时间是指在不延误项目总工期的前提下，某活动可延迟的最长时间。</li><li>计算公式为：总浮动=最晚开始时间–最早开始时间（或最晚结束–最早结束）。</li></ol><div class="ai"><span class="tag">精简作答</span><span class="txt">总浮动是不延误总工期的前提下活动可延迟的最长时间，等于最晚开始−最早开始（或最晚结束−最早结束）。</span></div></div></details><details class="qa" data-id="6-3"><summary><span class="no">3</span><span class="qt">什么是进度压缩？请列举两种常用技术并简述其影响。</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>进度压缩是在不改变范围前提下缩短工期的技术。</li><li>常用方法：赶工（增加资源，成本上升）和快速跟进（并行原串行活动，风险增加）。两者均需谨慎评估综合影响。</li></ol><div class="ai"><span class="tag">精简作答</span><span class="txt">进度压缩是在不改变范围的前提下缩短工期：赶工增加资源、成本上升；快速跟进并行串行活动、返工与风险上升。</span></div></div></details><details class="qa" data-id="6-4"><summary><span class="no">4</span><span class="qt">什么是甘特图？它在项目进度管理中的优缺点是什么？</span><span class="chev">▼</span></summary><div class="abody"><div class="lead">参考答案</div><ol><li>甘特图是一种用横道表示活动开始与结束时间的进度可视化工具。</li><li>优点：直观展示任务时序与工期；缺点：难以显示活动间的逻辑依赖关系，对大型项目显得冗长，需配合网络图使用。</li></ol><div class="ai"><span class="tag">精简作答</span><span class="txt">甘特图用横道表示活动的开始与结束；直观展示时序，但难以表达逻辑依赖，大型项目冗长，需配合网络图。</span></div></div></details>
+</main>
+<footer class="hint" style="max-width:900px;margin:0 auto;padding:0 18px 40px">
+  答案默认收起：点题目展开，再点收起。展开状态会记住。Ctrl+E 一键全展开，「只看精简答案」隐藏参考答案，只留可直接抄写的一段。
+</footer>
+<script>
+var KEY = 'spm-names-ch6';
+var boxes = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+
+function save(){
+  var ids = boxes.filter(function(b){ return b.open; }).map(function(b){ return b.dataset.id; });
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch(e){}
+  update();
+}
+function update(){
+  var n = boxes.filter(function(b){ return b.open; }).length;
+  var el = document.getElementById('seen');
+  if (el) el.textContent = n;
+}
+boxes.forEach(function(b){ b.addEventListener('toggle', save); });
+
+document.getElementById('btnAll').addEventListener('click', function(){
+  boxes.forEach(function(b){ b.open = true; });
+  save();
+});
+document.getElementById('btnNone').addEventListener('click', function(){
+  boxes.forEach(function(b){ b.open = false; });
+  save();
+});
+
+(function restore(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) { update(); return; }
+    var ids = JSON.parse(raw);
+    boxes.forEach(function(b){ if (ids.indexOf(b.dataset.id) >= 0) b.open = true; });
+  } catch(e){}
+  update();
+})();
+
+var briefBtn = document.getElementById('btnBrief');
+var BRIEF_KEY = KEY + '-brief';
+function applyBrief(on){
+  document.body.classList.toggle('brief', on);
+  briefBtn.textContent = on ? '显示完整答案' : '只看精简答案';
+  try { localStorage.setItem(BRIEF_KEY, on ? '1' : '0'); } catch(e){}
+}
+briefBtn.addEventListener('click', function(){
+  applyBrief(!document.body.classList.contains('brief'));
+});
+try { if (localStorage.getItem(BRIEF_KEY) === '1') applyBrief(true); } catch(e){}
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'e' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    boxes.forEach(function(b){ b.open = true; });
+    save();
+  }
+});
+</script>
+</body>
+</html>
